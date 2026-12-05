@@ -168,41 +168,54 @@
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
     <!-- Reassurance Hero Banner -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 relative overflow-hidden">
-      <div class="max-w-2xl">
-        <div class="flex flex-wrap items-center gap-2 mb-3">
-          <span id="heroPill" class="inline-block text-xs font-extrabold uppercase tracking-wider text-teal-800 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
+    <section class="bg-gradient-to-br from-white via-teal-50/40 to-emerald-50/50 rounded-3xl border border-teal-200/80 shadow-sm p-5 sm:p-8 relative overflow-hidden">
+      <div class="hidden sm:block absolute -right-8 -top-8 w-44 h-44 rounded-full bg-teal-100/50 pointer-events-none" aria-hidden="true"></div>
+      <div class="max-w-2xl relative">
+        <div class="flex flex-wrap items-center gap-2 mb-3.5">
+          <span id="heroPill" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-teal-800 bg-teal-100/80 px-3 py-1 rounded-full border border-teal-200">
+            <span class="w-2 h-2 rounded-full bg-teal-600"></span>
             You Are Safe • Take 10 Seconds
           </span>
           <a
             href="tel:1930"
-            class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full border border-slate-300 transition"
+            class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-800 bg-white hover:bg-slate-100 px-3 py-1 rounded-full border border-slate-300 shadow-sm transition"
           >
             <span>📞 India Cyber Helpline: 1930</span>
           </a>
         </div>
-        <h2 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+        <h2 id="heroTitle" class="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight tracking-tight">
           Scared by a Police, CBI, Bank, or TRAI call?
         </h2>
-        <p id="heroSubtitle" class="mt-2 text-base sm:text-lg text-slate-700 leading-relaxed">
+        <p id="heroSubtitle" class="mt-2.5 text-base sm:text-lg text-slate-700 leading-relaxed">
           Do not panic and do not transfer any money. Choose one option below to verify the call or message in seconds.
         </p>
+
+        <!-- Trust Strip -->
+        <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs sm:text-sm font-semibold text-teal-900/80">
+          <span>✓ Zero Login Needed</span>
+          <span>✓ Private (Runs in Browser)</span>
+          <span>✓ Read Aloud in EN / हिंदी</span>
+        </div>
       </div>
 
       <!-- PATH 1: 1-TAP PANIC MODE -->
-      <div class="mt-6">
+      <div class="mt-6 relative">
         <button
           id="panicModeBtn"
           type="button"
-          class="w-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white shadow-md transition text-left group"
+          class="w-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-red-600 via-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white shadow-lg shadow-red-600/20 hover:shadow-xl transition-all text-left group"
         >
           <div class="flex items-center gap-4">
-            <span class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+            <span class="w-13 h-13 p-3 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 ring-1 ring-white/30">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
             </span>
             <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full mb-1">
+                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                Live Call Emergency
+              </span>
               <span id="panicBtnTitle" class="block text-lg sm:text-xl font-extrabold">
                 I’m on a Police / CBI Video Call Right Now
               </span>
@@ -211,8 +224,8 @@
               </span>
             </div>
           </div>
-          <span id="panicBtnBadge" class="px-3.5 py-1.5 rounded-xl bg-white text-red-700 font-extrabold text-sm shrink-0 group-hover:scale-105 transition">
-            1-Tap Help
+          <span id="panicBtnBadge" class="px-4 py-2 rounded-xl bg-white text-red-700 font-extrabold text-sm shrink-0 shadow-sm group-hover:scale-105 transition">
+            1-Tap Help →
           </span>
         </button>
       </div>
@@ -319,8 +332,8 @@
     </section>
 
     <!-- PATH 3: ONE-CLICK SAMPLE PRESETS (3 SCAMS + 1 SAFE MESSAGE TEST) -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div>
           <h3 id="presetsTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">
             Test in 1 Second: Common Indian Scams
@@ -330,22 +343,25 @@
         <button
           type="button"
           data-preset="safe"
-          class="preset-btn self-start sm:self-center inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-bold transition"
+          class="preset-btn self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-extrabold shadow-sm transition"
         >
           <span>✓ Test a Safe Message</span>
         </button>
       </div>
 
-      <div class="grid gap-3 sm:grid-cols-3">
+      <div class="grid gap-3.5 sm:grid-cols-3">
         <button
           type="button"
           data-preset="cbi"
-          class="preset-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-teal-600 hover:bg-teal-50/60 transition flex flex-col justify-between gap-2"
+          class="preset-btn text-left p-4 rounded-2xl border border-slate-200 border-t-4 border-t-red-500 bg-slate-50/40 hover:bg-red-50/40 hover:border-red-300 hover:-translate-y-0.5 hover:shadow-md transition-all flex flex-col justify-between gap-3"
         >
           <div>
-            <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 mb-2">Sample 1</span>
-            <p class="text-base font-bold text-slate-900">Fake CBI Narcotics Parcel “Digital Arrest”</p>
-            <p class="text-sm text-slate-600 mt-1">“Drugs found in FedEx parcel on your Aadhaar. Stay on Skype video.”</p>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800">Sample 1</span>
+              <span class="text-lg" aria-hidden="true">🚨</span>
+            </div>
+            <p class="text-base font-extrabold text-slate-900 leading-snug">Fake CBI Narcotics Parcel “Digital Arrest”</p>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">“Drugs found in FedEx parcel on your Aadhaar. Stay on Skype video.”</p>
           </div>
           <span class="text-xs font-extrabold text-teal-700">Analyze Sample 1 →</span>
         </button>
@@ -353,12 +369,15 @@
         <button
           type="button"
           data-preset="kyc"
-          class="preset-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-teal-600 hover:bg-teal-50/60 transition flex flex-col justify-between gap-2"
+          class="preset-btn text-left p-4 rounded-2xl border border-slate-200 border-t-4 border-t-amber-500 bg-slate-50/40 hover:bg-amber-50/40 hover:border-amber-300 hover:-translate-y-0.5 hover:shadow-md transition-all flex flex-col justify-between gap-3"
         >
           <div>
-            <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 mb-2">Sample 2</span>
-            <p class="text-base font-bold text-slate-900">Fake Bank KYC / Account Freeze Threat</p>
-            <p class="text-sm text-slate-600 mt-1">“Your SBI account will be blocked in 2 hours. Share OTP or click link.”</p>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Sample 2</span>
+              <span class="text-lg" aria-hidden="true">🏦</span>
+            </div>
+            <p class="text-base font-extrabold text-slate-900 leading-snug">Fake Bank KYC / Account Freeze Threat</p>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">“Your SBI account will be blocked in 2 hours. Share OTP or click link.”</p>
           </div>
           <span class="text-xs font-extrabold text-teal-700">Analyze Sample 2 →</span>
         </button>
@@ -366,12 +385,15 @@
         <button
           type="button"
           data-preset="trai"
-          class="preset-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-teal-600 hover:bg-teal-50/60 transition flex flex-col justify-between gap-2"
+          class="preset-btn text-left p-4 rounded-2xl border border-slate-200 border-t-4 border-t-blue-500 bg-slate-50/40 hover:bg-blue-50/40 hover:border-blue-300 hover:-translate-y-0.5 hover:shadow-md transition-all flex flex-col justify-between gap-3"
         >
           <div>
-            <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 mb-2">Sample 3</span>
-            <p class="text-base font-bold text-slate-900">Fake TRAI SIM Deactivation Call</p>
-            <p class="text-sm text-slate-600 mt-1">“TRAI notice: all your SIM cards will deactivate in 2 hours. Press 9.”</p>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900">Sample 3</span>
+              <span class="text-lg" aria-hidden="true">📵</span>
+            </div>
+            <p class="text-base font-extrabold text-slate-900 leading-snug">Fake TRAI SIM Deactivation Call</p>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">“TRAI notice: all your SIM cards will deactivate in 2 hours. Press 9.”</p>
           </div>
           <span class="text-xs font-extrabold text-teal-700">Analyze Sample 3 →</span>
         </button>
@@ -379,7 +401,7 @@
     </section>
 
     <!-- PATH 2: PASTE MESSAGE / UPLOAD SCREENSHOT -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+    <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
       <div>
         <h3 id="inputTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">
           Paste What They Said or Upload a Screenshot
@@ -390,14 +412,26 @@
       </div>
 
       <div>
-        <label id="inputLabel" for="scamInput" class="block text-sm font-bold text-slate-800 mb-2">
-          Message or What the Caller Is Saying
-        </label>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <label id="inputLabel" for="scamInput" class="block text-sm font-bold text-slate-800">
+            Message or What the Caller Is Saying
+          </label>
+          <div class="flex items-center gap-2">
+            <span id="charCountLabel" class="text-xs font-semibold text-slate-400">0 chars</span>
+            <button
+              id="pasteClipboardBtn"
+              type="button"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold text-slate-700 transition"
+            >
+              📋 Paste
+            </button>
+          </div>
+        </div>
         <textarea
           id="scamInput"
           rows="4"
           placeholder="Example: A man in police uniform on WhatsApp video says my Aadhaar was used for a parcel with illegal drugs and told me not to tell anyone and transfer Rs 50,000..."
-          class="w-full p-4 text-base sm:text-lg bg-slate-50 border-2 border-slate-300 rounded-xl focus:bg-white focus:border-teal-600 transition placeholder:text-slate-400"
+          class="w-full p-4 text-base sm:text-lg bg-slate-50 border-2 border-slate-300 rounded-2xl focus:bg-white focus:border-teal-600 transition placeholder:text-slate-400"
         ></textarea>
       </div>
 
@@ -409,11 +443,13 @@
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <label
             for="imageInput"
-            class="flex-1 flex items-center justify-center gap-3 px-4 py-4 border-2 border-dashed border-slate-300 hover:border-teal-600 rounded-xl bg-slate-50 hover:bg-teal-50/40 cursor-pointer transition text-center"
+            class="flex-1 flex items-center justify-center gap-3 px-4 py-4 border-2 border-dashed border-slate-300 hover:border-teal-600 rounded-2xl bg-slate-50/70 hover:bg-teal-50/40 cursor-pointer transition text-center"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-teal-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
+            <span class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </span>
             <span id="uploadLabel" class="text-base font-semibold text-slate-700">
               Tap to choose screenshot (PNG, JPG, WEBP)
             </span>
@@ -422,9 +458,9 @@
         </div>
 
         <!-- Image Preview -->
-        <div id="imagePreviewBox" class="hidden mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+        <div id="imagePreviewBox" class="hidden mt-3 p-3 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
-            <img id="imagePreview" src="" alt="Uploaded screenshot preview" class="w-16 h-16 object-cover rounded-lg border border-slate-300 shrink-0" />
+            <img id="imagePreview" src="" alt="Uploaded screenshot preview" class="w-16 h-16 object-cover rounded-xl border border-slate-300 shrink-0" />
             <div class="min-w-0">
               <p id="imageFileName" class="text-sm font-bold text-slate-800 truncate"></p>
               <p class="text-xs text-slate-500">Ready for AI visual scam check</p>
@@ -447,7 +483,7 @@
         <button
           id="analyzeBtn"
           type="button"
-          class="flex-1 py-4 px-6 rounded-xl bg-teal-700 hover:bg-teal-800 active:bg-teal-900 text-white font-extrabold text-lg shadow-sm transition flex items-center justify-center gap-2"
+          class="flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-extrabold text-lg shadow-md shadow-teal-700/20 transition flex items-center justify-center gap-2"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -457,28 +493,37 @@
         <button
           id="clearFormBtn"
           type="button"
-          class="py-4 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base transition"
+          class="py-4 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base transition"
         >
           Clear
         </button>
       </div>
     </section>
 
+    <!-- RECENT CHECKS STRIP (Appears after first check) -->
+    <section id="historySection" class="hidden bg-white rounded-2xl border border-slate-200 px-4 py-3 flex flex-wrap items-center gap-2">
+      <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mr-1">Recent Checks:</span>
+      <div id="historyChips" class="flex flex-wrap gap-2"></div>
+    </section>
+
     <!-- LOADING STATE -->
-    <section id="loadingSection" class="hidden bg-white rounded-2xl border border-teal-200 shadow-sm p-8 text-center space-y-3" aria-live="polite">
+    <section id="loadingSection" class="hidden bg-white rounded-3xl border border-teal-200 shadow-sm p-8 text-center space-y-3" aria-live="polite">
       <div class="w-12 h-12 mx-auto rounded-full border-4 border-teal-200 border-t-teal-700 animate-spin"></div>
       <p class="text-lg font-extrabold text-slate-900">Checking for scam tactics…</p>
       <p id="loadingSubtext" class="text-sm text-slate-600">Analyzing urgency, fake authority, and isolation patterns.</p>
     </section>
 
     <!-- ACTIONABLE OUTPUT PANEL -->
-    <section id="resultSection" class="hidden bg-white rounded-2xl border-2 border-slate-300 shadow-md overflow-hidden" aria-live="polite">
+    <section id="resultSection" class="hidden bg-white rounded-3xl border-2 border-slate-300 shadow-lg overflow-hidden" aria-live="polite">
       <!-- Top Threat Banner -->
       <div id="threatBanner" class="p-5 sm:p-6 bg-red-50 border-b border-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex-1">
           <div class="flex flex-wrap items-center gap-2 mb-2">
             <span id="threatBadge" class="inline-flex items-center px-3.5 py-1 rounded-full text-sm font-extrabold bg-red-600 text-white">
               CRITICAL SCAM ALERT
+            </span>
+            <span id="threatScorePill" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-white/90 text-slate-900 border border-slate-300">
+              98% Risk
             </span>
             <span id="analysisSourceBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-300">
               Demo Analysis
@@ -769,6 +814,8 @@
       const panicWhatsappBtn = document.getElementById("panicWhatsappBtn");
 
       const scamInput = document.getElementById("scamInput");
+      const charCountLabel = document.getElementById("charCountLabel");
+      const pasteClipboardBtn = document.getElementById("pasteClipboardBtn");
       const imageInput = document.getElementById("imageInput");
       const uploadLabel = document.getElementById("uploadLabel");
       const imagePreviewBox = document.getElementById("imagePreviewBox");
@@ -780,11 +827,14 @@
       const analyzeBtnText = document.getElementById("analyzeBtnText");
       const clearFormBtn = document.getElementById("clearFormBtn");
 
+      const historySection = document.getElementById("historySection");
+      const historyChips = document.getElementById("historyChips");
       const loadingSection = document.getElementById("loadingSection");
       const loadingSubtext = document.getElementById("loadingSubtext");
       const resultSection = document.getElementById("resultSection");
       const threatBanner = document.getElementById("threatBanner");
       const threatBadge = document.getElementById("threatBadge");
+      const threatScorePill = document.getElementById("threatScorePill");
       const analysisSourceBadge = document.getElementById("analysisSourceBadge");
       const scamTypeHeading = document.getElementById("scamTypeHeading");
       const verdictText = document.getElementById("verdictText");
@@ -985,6 +1035,30 @@
         speakText(message);
       });
 
+      // ---------- Char Counter & Clipboard Paste ----------
+      function updateCharCount() {
+        const len = scamInput.value.length;
+        charCountLabel.textContent = `${len} char${len === 1 ? "" : "s"}`;
+      }
+      scamInput.addEventListener("input", updateCharCount);
+
+      pasteClipboardBtn.addEventListener("click", async () => {
+        try {
+          const clip = await navigator.clipboard.readText();
+          if (clip) {
+            scamInput.value = clip;
+            updateCharCount();
+            hideInputError();
+            pasteClipboardBtn.textContent = "✓ Pasted";
+            setTimeout(() => { pasteClipboardBtn.textContent = "📋 Paste"; }, 1400);
+          }
+        } catch {
+          scamInput.focus();
+          pasteClipboardBtn.textContent = "Press Cmd/Ctrl+V";
+          setTimeout(() => { pasteClipboardBtn.textContent = "📋 Paste"; }, 1800);
+        }
+      });
+
       // ---------- Image Upload Handling ----------
       imageInput.addEventListener("change", (e) => {
         const file = e.target.files && e.target.files[0];
@@ -1033,6 +1107,7 @@
 
       clearFormBtn.addEventListener("click", () => {
         scamInput.value = "";
+        updateCharCount();
         removeImageBtn.click();
         hideInputError();
         resultSection.classList.add("hidden");
@@ -1046,6 +1121,7 @@
           const preset = PRESETS[key];
           if (!preset) return;
           scamInput.value = preset.text;
+          updateCharCount();
           hideInputError();
           runAnalysis({ presetKey: key });
         });
@@ -1379,8 +1455,38 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
         return JSON.parse(cleaned);
       }
 
+      // ---------- Recent Checks History (Session Only) ----------
+      const recentHistory = [];
+
+      function pushHistory(analysis, sourceLabel, inputText) {
+        const label = (analysis.scamType || "Check").slice(0, 34);
+        recentHistory.unshift({ analysis, sourceLabel, inputText, label });
+        if (recentHistory.length > 3) recentHistory.pop();
+
+        historyChips.innerHTML = "";
+        recentHistory.forEach((entry) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const lvl = (entry.analysis.threatLevel || "HIGH").toUpperCase();
+          const pillTone = lvl === "LOW"
+            ? "bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100"
+            : lvl === "MEDIUM"
+              ? "bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100"
+              : "bg-red-50 border-red-300 text-red-900 hover:bg-red-100";
+          btn.className = `px-3 py-1 rounded-full border text-xs font-bold transition ${pillTone}`;
+          btn.textContent = `${lvl === "LOW" ? "✓" : "⚠"} ${entry.label}`;
+          btn.addEventListener("click", () => {
+            scamInput.value = entry.inputText || "";
+            updateCharCount();
+            renderResult(entry.analysis, entry.sourceLabel, "", true);
+          });
+          historyChips.appendChild(btn);
+        });
+        historySection.classList.remove("hidden");
+      }
+
       // ---------- Render Analysis Output ----------
-      function renderResult(analysis, sourceLabel, fallbackNoticeText) {
+      function renderResult(analysis, sourceLabel, fallbackNoticeText, skipHistory) {
         lastResult = analysis;
         stopSpeaking();
 
@@ -1392,6 +1498,8 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
             label: "CRITICAL SCAM ALERT",
             bar: "h-full rounded-full bg-red-600 transition-all duration-500",
             chip: "px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-200",
+            tacticCard: "p-4 rounded-2xl bg-slate-50 border border-slate-200 border-l-4 border-l-red-500",
+            tacticIcon: "⚠️",
             defaultScore: 95
           },
           HIGH: {
@@ -1400,6 +1508,8 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
             label: "HIGH RISK WARNING",
             bar: "h-full rounded-full bg-amber-600 transition-all duration-500",
             chip: "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200",
+            tacticCard: "p-4 rounded-2xl bg-slate-50 border border-slate-200 border-l-4 border-l-amber-500",
+            tacticIcon: "⚠️",
             defaultScore: 84
           },
           MEDIUM: {
@@ -1408,6 +1518,8 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
             label: "NEEDS VERIFICATION",
             bar: "h-full rounded-full bg-amber-500 transition-all duration-500",
             chip: "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200",
+            tacticCard: "p-4 rounded-2xl bg-slate-50 border border-slate-200 border-l-4 border-l-amber-400",
+            tacticIcon: "🔎",
             defaultScore: 52
           },
           LOW: {
@@ -1416,6 +1528,8 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
             label: "LIKELY SAFE • NO SCAM SIGNS",
             bar: "h-full rounded-full bg-emerald-600 transition-all duration-500",
             chip: "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-200",
+            tacticCard: "p-4 rounded-2xl bg-emerald-50/40 border border-emerald-200 border-l-4 border-l-emerald-500",
+            tacticIcon: "✓",
             defaultScore: 8
           }
         };
@@ -1435,6 +1549,7 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
         const score = typeof analysis.riskScore === "number"
           ? Math.max(0, Math.min(100, Math.round(analysis.riskScore)))
           : theme.defaultScore;
+        threatScorePill.textContent = isLowRisk ? `${score}% Risk (Safe)` : `${score}% Risk`;
         riskScoreLabel.textContent = isLowRisk ? `${score}% Risk (Safe)` : `${score}% Scam Risk`;
         riskScoreBar.className = theme.bar;
         riskScoreBar.style.width = `${score}%`;
@@ -1462,10 +1577,10 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
         tacticsGrid.innerHTML = "";
         (analysis.tactics || []).forEach((t) => {
           const card = document.createElement("div");
-          card.className = "p-4 rounded-xl bg-slate-50 border border-slate-200";
+          card.className = theme.tacticCard;
           const title = document.createElement("p");
           title.className = "text-base font-extrabold text-slate-900";
-          title.textContent = t.name;
+          title.textContent = `${theme.tacticIcon} ${t.name}`;
           const desc = document.createElement("p");
           desc.className = "text-sm text-slate-700 mt-1 leading-relaxed";
           desc.textContent = t.explanation;
@@ -1473,6 +1588,10 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
           card.appendChild(desc);
           tacticsGrid.appendChild(card);
         });
+
+        if (!skipHistory) {
+          pushHistory(analysis, sourceLabel, scamInput.value.trim());
+        }
 
         whyFakeList.innerHTML = "";
         (analysis.whyFake || []).forEach((item) => {
