@@ -443,7 +443,7 @@
 
         <!-- Manipulation Tactics Detected -->
         <div>
-          <h4 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3">
+          <h4 id="tacticsHeading" class="text-base sm:text-lg font-extrabold text-slate-900 mb-3">
             Manipulation Tactics Detected:
           </h4>
           <div id="tacticsGrid" class="grid gap-3 sm:grid-cols-2"></div>
@@ -451,16 +451,16 @@
 
         <!-- Why It Is Fake -->
         <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200">
-          <h4 class="text-base sm:text-lg font-extrabold text-slate-900 mb-2.5">
+          <h4 id="whyFakeHeading" class="text-base sm:text-lg font-extrabold text-slate-900 mb-2.5">
             Why You Can Safely Ignore This:
           </h4>
           <ul id="whyFakeList" class="space-y-2 text-base text-slate-800"></ul>
         </div>
 
         <!-- 1-Tap Safe Exit Script -->
-        <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 sm:p-5 space-y-3">
+        <div id="exitScriptBox" class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <h4 class="text-base sm:text-lg font-extrabold text-emerald-950">
+            <h4 id="exitScriptHeading" class="text-base sm:text-lg font-extrabold text-emerald-950">
               1-Tap Safe Exit Script (Read This &amp; Hang Up)
             </h4>
             <button
@@ -644,8 +644,12 @@
       const scamTypeHeading = document.getElementById("scamTypeHeading");
       const verdictText = document.getElementById("verdictText");
       const apiErrorNotice = document.getElementById("apiErrorNotice");
+      const tacticsHeading = document.getElementById("tacticsHeading");
       const tacticsGrid = document.getElementById("tacticsGrid");
+      const whyFakeHeading = document.getElementById("whyFakeHeading");
       const whyFakeList = document.getElementById("whyFakeList");
+      const exitScriptBox = document.getElementById("exitScriptBox");
+      const exitScriptHeading = document.getElementById("exitScriptHeading");
       const safeExitScriptText = document.getElementById("safeExitScriptText");
       const copyScriptBtn = document.getElementById("copyScriptBtn");
       const whatsappAlertLink = document.getElementById("whatsappAlertLink");
@@ -841,6 +845,10 @@
       });
 
       // ---------- Demo Mode Fallback Classifier ----------
+      function hasWord(text, patterns) {
+        return patterns.some((re) => re.test(text));
+      }
+
       function runDemoAnalysis(text, hasImage, presetKey) {
         if (presetKey && PRESETS[presetKey]) {
           return PRESETS[presetKey].analysis;
@@ -848,56 +856,108 @@
 
         const lower = (text || "").toLowerCase();
 
-        if (
-          lower.includes("cbi") ||
-          lower.includes("police") ||
-          lower.includes("narcotics") ||
-          lower.includes("parcel") ||
-          lower.includes("fedex") ||
-          lower.includes("dhl") ||
-          lower.includes("customs") ||
-          lower.includes("digital arrest") ||
-          lower.includes("warrant") ||
-          lower.includes("skype") ||
-          lower.includes("video call") ||
-          lower.includes("fir") ||
-          lower.includes("ed ") ||
-          lower.includes("money laundering")
-        ) {
+        // 1. Digital Arrest / Fake Police / CBI / Customs / Narcotics
+        const cbiStrong = hasWord(lower, [
+          /\bdigital arrest\b/,
+          /\barrest warrant\b/,
+          /\bcbi\b/,
+          /\bnarcotics\b/,
+          /\bmoney laundering\b/,
+          /\benforcement directorate\b/,
+          /\bmdma\b/
+        ]);
+        const cbiAuthority = hasWord(lower, [
+          /\bpolice\b/,
+          /\bcustoms\b/,
+          /\bcyber ?cell\b/,
+          /\bsupreme court\b/,
+          /\bfedex\b/,
+          /\bdhl\b/,
+          /\bfir\b/,
+          /\bwarrant\b/,
+          /\binspector\b/,
+          /\brbi\b/
+        ]);
+        const threatOrPressure = hasWord(lower, [
+          /\barrest\b/,
+          /\bvideo ?call\b/,
+          /\bskype\b/,
+          /\bwhatsapp video\b/,
+          /\bstay on (the )?(call|video|camera)\b/,
+          /\bdo not (tell|cut|disconnect)\b/,
+          /\bdon't (tell|cut|disconnect)\b/,
+          /\btell nobody\b/,
+          /\bverification account\b/,
+          /\bsafe custody\b/,
+          /\bdrugs\b/,
+          /\billegal\b/,
+          /\btransfer\b/,
+          /\bmoney\b/,
+          /\bparcel\b/,
+          /\baadhaar\b/
+        ]);
+
+        if (cbiStrong || (cbiAuthority && threatOrPressure)) {
           return PRESETS.cbi.analysis;
         }
 
-        if (
-          lower.includes("trai") ||
-          lower.includes("sim") ||
-          lower.includes("telecom") ||
-          lower.includes("deactivate") ||
-          lower.includes("disconnect") ||
-          lower.includes("press 9")
-        ) {
+        // 2. Fake TRAI / SIM Deactivation
+        const traiMention = hasWord(lower, [/\btrai\b/, /\btelecom regulatory\b/]);
+        const simThreat = hasWord(lower, [
+          /\bsim\b/,
+          /\bmobile number(s)?\b/,
+          /\bdeactivat(e|ed|ion)\b/,
+          /\bdisconnect(ed|ion)?\b/,
+          /\bpress 9\b/
+        ]);
+        if ((traiMention && simThreat) || (hasWord(lower, [/\bpress 9\b/]) && simThreat)) {
           return PRESETS.trai.analysis;
         }
 
-        if (
-          lower.includes("kyc") ||
-          lower.includes("bank") ||
-          lower.includes("sbi") ||
-          lower.includes("hdfc") ||
-          lower.includes("icici") ||
-          lower.includes("otp") ||
-          lower.includes("freeze") ||
-          lower.includes("blocked") ||
-          lower.includes("pan") ||
-          lower.includes("upi")
-        ) {
+        // 3. Fake Bank KYC / Phishing / OTP Theft
+        const bankContext = hasWord(lower, [
+          /\bkyc\b/,
+          /\bbank\b/,
+          /\bsbi\b/,
+          /\bhdfc\b/,
+          /\bicici\b/,
+          /\baxis\b/,
+          /\byono\b/,
+          /\bupi\b/,
+          /\baccount\b/,
+          /\bdebit card\b/,
+          /\bcredit card\b/,
+          /\bpan card\b/
+        ]);
+        const phishingOrExtraction = hasWord(lower, [
+          /\botp\b/,
+          /\bcvv\b/,
+          /\bpin\b/,
+          /\bfreez(e|ed)\b/,
+          /\bfrozen\b/,
+          /\bblock(ed)?\b/,
+          /\bsuspend(ed)?\b/,
+          /\bexpir(e|ed|ing)\b/,
+          /\banydesk\b/,
+          /\bteamviewer\b/,
+          /\bscreen ?shar(e|ing)\b/,
+          /https?:\/\/\S+/,
+          /\bupdate immediately\b/,
+          /\bverify now\b/,
+          /\b2 hours\b/,
+          /\b24 hours\b/
+        ]);
+
+        if (bankContext && phishingOrExtraction) {
           return PRESETS.kyc.analysis;
         }
 
+        // 4. Screenshot-only upload without text
         if (hasImage && !lower.trim()) {
           return {
             threatLevel: "HIGH",
-            scamType: "Suspected Fake Official Notice / Screenshot Scam",
-            verdict: "Scammers commonly send forged FIRs, CBI letters, RBI seals, and arrest warrants as images on WhatsApp. Do NOT pay or respond until verified independently.",
+            scamType: "Uploaded Notice / Screenshot — Verify Before Acting",
+            verdict: "Scammers often send forged FIRs, CBI letters, RBI seals, and arrest warrants as images on WhatsApp. Do NOT pay or share OTPs until verified independently (add a Gemini API key in the top bar for live image reading).",
             tactics: [
               {
                 name: "Forged Seals & Letterheads",
@@ -915,39 +975,122 @@
             whyFake: [
               "Indian courts, CBI, and Police do NOT serve legal arrest warrants or demand fines over WhatsApp images.",
               "Real legal summons come via physical registered post or official local police visit—never via WhatsApp payment demands.",
-              "Show this screenshot to a family member or visit your local police station to confirm it is fake."
+              "Show this screenshot to a family member or add a free Gemini API key above to inspect the image pixels directly."
             ],
             safeExitScript: "I do not accept legal notices or payment demands sent as WhatsApp images. I am disconnecting and verifying this with my family and local police.",
-            whatsappAlertText: "URGENT: Someone sent me a suspicious official notice/warrant screenshot trying to scare me. Kavach flagged it as a likely scam. Please call me right now."
+            whatsappAlertText: "URGENT: Someone sent me a suspicious official notice/warrant screenshot trying to scare me. Kavach flagged it for verification. Please call me right now."
           };
         }
 
-        // General suspicious message / call fallback
+        // 5. General Social-Engineering / Phishing / Urgency Scoring
+        const urgencySignals = hasWord(lower, [
+          /\burgent\b/,
+          /\bimmediately\b/,
+          /\blast warning\b/,
+          /\blegal action\b/,
+          /\barrest\b/,
+          /\bjail\b/,
+          /\bwarrant\b/,
+          /\bsuspend(ed)?\b/,
+          /\bblock(ed)?\b/,
+          /\bfrozen\b/,
+          /\bpenalty\b/,
+          /\bwithin \d+ hour(s)?\b/
+        ]);
+        const credentialOrMoneySignals = hasWord(lower, [
+          /\botp\b/,
+          /\bcvv\b/,
+          /\bpassword\b/,
+          /\btransfer (money|rs|₹)\b/,
+          /\bsend (money|rs|₹)\b/,
+          /\bpay now\b/,
+          /\bscan (this )?qr\b/,
+          /\banydesk\b/,
+          /\bteamviewer\b/,
+          /\blottery\b/,
+          /\byou (have )?won\b/,
+          /\bclaim (your )?(prize|refund)\b/,
+          /https?:\/\/\S+/
+        ]);
+        const secrecySignals = hasWord(lower, [
+          /\bdo not tell\b/,
+          /\bdon't tell\b/,
+          /\btell anyone\b/,
+          /\btell nobody\b/,
+          /\bkeep (it |this )?secret\b/,
+          /\bstay on (the )?(call|video)\b/
+        ]);
+
+        const signalCount = [urgencySignals, credentialOrMoneySignals, secrecySignals].filter(Boolean).length;
+
+        if (signalCount >= 2) {
+          return {
+            threatLevel: "HIGH",
+            scamType: "High-Risk Pressure / Phishing Scam",
+            verdict: "Multiple scam warning signs were detected (urgency, secrecy, or requests for links/money/OTPs). Do not click links, pay, or share codes.",
+            tactics: [
+              {
+                name: "Artificial Urgency",
+                explanation: "Trying to rush you into acting immediately without consulting family."
+              },
+              {
+                name: "Secrecy or Extraction",
+                explanation: "Asking for OTPs, remote access, suspicious links, or money transfers under pressure."
+              }
+            ],
+            whyFake: [
+              "Genuine banks and government agencies never force immediate payments or OTP sharing over phone calls or chat.",
+              "Always hang up and call the official helpline or a trusted family member before taking any action.",
+              "If anyone asks you to keep a call secret, it is guaranteed to be a scam."
+            ],
+            safeExitScript: "I am hanging up now and will verify this directly through official channels with my family. Do not call again.",
+            whatsappAlertText: "Hi, someone contacted me with an urgent threat/request and Kavach flagged high-risk scam signals. Please call me when you see this."
+          };
+        }
+
+        if (signalCount === 1) {
+          return {
+            threatLevel: "MEDIUM",
+            scamType: "Unverified Request or Link — Check Before Acting",
+            verdict: "This message contains a link, urgency cue, or payment/OTP mention. It might be legitimate if you expected it, or phishing if unexpected—verify with the sender first.",
+            tactics: [
+              {
+                name: "Needs Independent Verification",
+                explanation: "Unexpected links, urgent warnings, or OTP/payment mentions should always be confirmed via a trusted number."
+              }
+            ],
+            whyFake: [
+              "If you did not request this message, do not click links or share OTPs/PINs.",
+              "Call the person or organization using a known official number—not the number inside the message.",
+              "For deeper context-aware analysis, you can paste a free Gemini API key in the top bar."
+            ],
+            safeExitScript: "Thank you. I never act on links or urgent requests over messages—I will check directly on the official app or helpline.",
+            whatsappAlertText: "Hi, I received an unexpected message with a link or urgent request. Can you help me double-check if it is genuine?"
+          };
+        }
+
+        // 6. Benign / Safe Message
         return {
-          threatLevel: "HIGH",
-          scamType: "Suspected Pressure / Impersonation Scam",
-          verdict: "This message shows classic signs of an intimidation or urgency scam. Do not share money, OTPs, or personal ID details.",
+          threatLevel: "LOW",
+          scamType: "No Scam Indicators Detected",
+          verdict: "This message looks safe—no Digital Arrest threats, fake Police/CBI/TRAI claims, urgency traps, or OTP/money requests were found.",
           tactics: [
             {
-              name: "Artificial Urgency",
-              explanation: "Trying to rush you into acting immediately without consulting family."
+              name: "No Fake Authority Found",
+              explanation: "No Police, CBI, ED, Customs, or TRAI impersonation or arrest threats detected."
             },
             {
-              name: "Fake Authority / Threat",
-              explanation: "Using fear of legal trouble, penalties, or account loss to override calm judgment."
-            },
-            {
-              name: "Unverified Channel",
-              explanation: "Asking for sensitive actions over a call, SMS, or WhatsApp instead of an official office."
+              name: "No Urgency or Isolation Pressure",
+              explanation: "No countdown freeze threats, secrecy demands, OTP requests, or suspicious links detected."
             }
           ],
           whyFake: [
-            "Genuine banks and government agencies never force immediate payments or OTP sharing over phone calls or chat.",
-            "Always hang up and call the official helpline or a trusted family member before taking any action.",
-            "If anyone asks you to keep the call secret, it is guaranteed to be a scam."
+            "Nothing in this text matches common Indian call/SMS scam patterns.",
+            "As a general habit, still never share OTPs, UPI PINs, or screen-sharing access if someone asks unexpectedly.",
+            "If you feel unsure about the tone or context, add a free Gemini API key above for full AI analysis."
           ],
-          safeExitScript: "I am hanging up now and will verify this directly through official channels with my family. Do not call again.",
-          whatsappAlertText: "Hi, someone contacted me with an urgent threat/request and I think it might be a scam. Kavach advised me to pause and verify. Please call me when you see this."
+          safeExitScript: "Thank you for the update. I will call you directly if I need to confirm anything.",
+          whatsappAlertText: "Just checking in — I verified a message on Kavach and it looks normal, no scam signs found."
         };
       }
 
@@ -956,18 +1099,19 @@
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
 
         const systemInstruction = `You are Kavach, a calm, protective Indian anti-scam advisor helping terrified or elderly citizens detect "Digital Arrest", fake CBI/Police/ED/TRAI calls, fake FIR/warrant screenshots, and Bank KYC scams.
-Analyze the provided text and/or uploaded screenshot image.
+Analyze the provided text and/or uploaded screenshot image accurately and objectively.
+If the message or image is normal, benign, or harmless (with no threats, urgency, impersonation, phishing links, or requests for money/OTPs), set "threatLevel" to "LOW", "scamType" to "No Scam Indicators Detected", and reassure the user calmly instead of falsely flagging it as a scam.
 Respond ONLY with valid JSON matching this exact schema:
 {
   "threatLevel": "CRITICAL" | "HIGH" | "MEDIUM" | "LOW",
   "scamType": "Short clear title of the scam or assessment",
   "verdict": "1-2 calming, simple-English sentences telling the user what this is and what to do immediately.",
   "tactics": [
-    { "name": "Tactic Name (e.g. Isolation Tactic, Fake Authority, Artificial Urgency)", "explanation": "Short plain-English explanation" }
+    { "name": "Tactic or Check Name", "explanation": "Short plain-English explanation" }
   ],
-  "whyFake": ["Simple fact 1", "Simple fact 2", "Simple fact 3"],
-  "safeExitScript": "Exact 1-2 sentence polite, firm words the user can read aloud before hanging up.",
-  "whatsappAlertText": "Short urgent WhatsApp message the user can send to a relative right now."
+  "whyFake": ["Simple key takeaway 1", "Simple key takeaway 2", "Simple key takeaway 3"],
+  "safeExitScript": "Exact 1-2 sentence polite, firm words the user can read aloud (or a calm reply if LOW risk).",
+  "whatsappAlertText": "Short WhatsApp message the user can send to a relative if needed."
 }
 Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER arrest or interrogate people via WhatsApp/Skype video calls and NEVER demand money transfers for verification.`;
 
@@ -1039,7 +1183,7 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
           LOW: {
             banner: "p-5 sm:p-6 bg-emerald-50 border-b border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
             badge: "inline-flex items-center px-3.5 py-1 rounded-full text-sm font-extrabold bg-emerald-600 text-white",
-            label: "LOW RISK — STILL STAY CAREFUL"
+            label: "LIKELY SAFE • NO SCAM SIGNS"
           }
         };
 
@@ -1047,6 +1191,13 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
         threatBanner.className = theme.banner;
         threatBadge.className = theme.badge;
         threatBadge.textContent = theme.label;
+
+        const isLowRisk = level === "LOW";
+        tacticsHeading.textContent = isLowRisk ? "Safety Checks Passed:" : "Manipulation Tactics Detected:";
+        whyFakeHeading.textContent = isLowRisk ? "Good to Know:" : "Why You Can Safely Ignore This:";
+        exitScriptHeading.textContent = isLowRisk
+          ? "Suggested Calm Reply (If Needed)"
+          : "1-Tap Safe Exit Script (Read This & Hang Up)";
 
         analysisSourceBadge.textContent = sourceLabel;
         scamTypeHeading.textContent = analysis.scamType || "Scam Analysis";
