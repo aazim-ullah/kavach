@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kavach — Digital Arrest & Police/CBI Call Panic Breaker</title>
+  <title>Kavach — Digital Arrest &amp; Police/CBI Call Panic Breaker</title>
   <meta name="description" content="Instant, calming AI protection against India's Digital Arrest, fake CBI/Police video calls, TRAI SIM scams, and Bank KYC fraud." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,7 +12,7 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #F4F7F9;
+      background: linear-gradient(180deg, #EEF6F6 0%, #F4F7F9 260px, #F4F7F9 100%);
       color: #0F172A;
     }
 
@@ -31,7 +31,6 @@
       animation: breathe 8s ease-in-out infinite;
     }
 
-    /* High-visibility focus rings for accessibility */
     button:focus-visible,
     input:focus-visible,
     textarea:focus-visible,
@@ -44,29 +43,49 @@
 <body class="min-h-screen antialiased selection:bg-teal-200 selection:text-slate-900">
 
   <!-- Top Calming Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30 shadow-sm">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-700 to-emerald-700 text-white flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
           </svg>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">Kavach <span class="text-teal-700 font-bold">कवच</span></h1>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600 font-medium">Digital Arrest &amp; Police/CBI Call Panic Breaker</p>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            Kavach <span class="text-teal-700 font-bold">कवच</span>
+          </h1>
+          <p id="subtitleText" class="text-xs sm:text-sm text-slate-600 font-medium">
+            Digital Arrest &amp; Police/CBI Call Panic Breaker
+          </p>
         </div>
       </div>
 
-      <!-- Mode Indicator & API Key Toggle -->
-      <div class="flex items-center gap-2">
+      <!-- Language Toggle, Mode Indicator & API Key Toggle -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5" role="group" aria-label="Language">
+          <button
+            id="langEnBtn"
+            type="button"
+            class="px-2.5 py-1 rounded-md text-xs font-extrabold bg-white text-teal-800 shadow-sm transition"
+          >
+            EN
+          </button>
+          <button
+            id="langHiBtn"
+            type="button"
+            class="px-2.5 py-1 rounded-md text-xs font-extrabold text-slate-600 hover:text-slate-900 transition"
+          >
+            हिंदी
+          </button>
+        </div>
+
         <span id="modeBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-teal-50 text-teal-800 border border-teal-200">
           <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
-          Demo Mode (No API Key Needed)
+          Demo Mode (No Key Needed)
         </span>
+
         <button
           id="toggleApiDrawerBtn"
           type="button"
@@ -74,45 +93,73 @@
           aria-expanded="false"
           aria-controls="apiDrawer"
         >
-          Gemini Key
+          Settings / Key
         </button>
       </div>
     </div>
 
-    <!-- Collapsible Gemini API Key Bar -->
+    <!-- Collapsible Settings Drawer: Gemini API Key + Trusted Family WhatsApp Number -->
     <div id="apiDrawer" class="hidden bg-slate-50 border-t border-slate-200">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center gap-3">
-        <div class="flex-1">
-          <label for="geminiApiKey" class="block text-sm font-bold text-slate-800 mb-1">
-            Optional: Paste Gemini API Key (<code class="text-teal-700">gemini-2.5-flash</code>)
-          </label>
-          <p class="text-xs text-slate-600">
-            Leave empty to use built-in Demo Mode. Keys stay in your browser session only. Get a free key at
-            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-semibold">aistudio.google.com</a>.
-          </p>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <div class="flex-1">
+            <label for="geminiApiKey" class="block text-sm font-bold text-slate-800 mb-0.5">
+              Optional: Gemini API Key (<code class="text-teal-700">gemini-2.5-flash</code>)
+            </label>
+            <p class="text-xs text-slate-600">
+              Leave blank for built-in Demo Mode. Stored in this browser session only. Get a free key at
+              <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-semibold">aistudio.google.com</a>.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 sm:w-96">
+            <input
+              id="geminiApiKey"
+              type="password"
+              placeholder="AIzaSy..."
+              autocomplete="off"
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:border-teal-600"
+            />
+            <button
+              id="saveKeyBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shrink-0 transition"
+            >
+              Save
+            </button>
+            <button
+              id="clearKeyBtn"
+              type="button"
+              class="hidden px-3 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold shrink-0 transition"
+            >
+              Clear
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-2 sm:w-96">
-          <input
-            id="geminiApiKey"
-            type="password"
-            placeholder="AIzaSy..."
-            autocomplete="off"
-            class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:border-teal-600"
-          />
-          <button
-            id="saveKeyBtn"
-            type="button"
-            class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shrink-0 transition"
-          >
-            Use Live AI
-          </button>
-          <button
-            id="clearKeyBtn"
-            type="button"
-            class="hidden px-3 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-bold shrink-0 transition"
-          >
-            Clear
-          </button>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-3 border-t border-slate-200">
+          <div class="flex-1">
+            <label for="familyPhoneInput" class="block text-sm font-bold text-slate-800 mb-0.5">
+              Optional: Trusted Family WhatsApp Number (1-Tap SOS Alert)
+            </label>
+            <p class="text-xs text-slate-600">
+              Save a relative’s 10-digit Indian mobile number (saved locally on this device) so WhatsApp opens their chat directly.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 sm:w-96">
+            <input
+              id="familyPhoneInput"
+              type="tel"
+              placeholder="e.g. 9876543210"
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:border-teal-600"
+            />
+            <button
+              id="saveFamilyBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold shrink-0 transition"
+            >
+              Save SOS
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -121,16 +168,24 @@
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
     <!-- Reassurance Hero Banner -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 relative overflow-hidden">
       <div class="max-w-2xl">
-        <p class="inline-block text-xs font-extrabold uppercase tracking-wider text-teal-800 bg-teal-50 px-3 py-1 rounded-full border border-teal-200 mb-3">
-          You Are Safe • Take 10 Seconds
-        </p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span id="heroPill" class="inline-block text-xs font-extrabold uppercase tracking-wider text-teal-800 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
+            You Are Safe • Take 10 Seconds
+          </span>
+          <a
+            href="tel:1930"
+            class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full border border-slate-300 transition"
+          >
+            <span>📞 India Cyber Helpline: 1930</span>
+          </a>
+        </div>
+        <h2 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
           Scared by a Police, CBI, Bank, or TRAI call?
         </h2>
-        <p class="mt-2 text-base sm:text-lg text-slate-700 leading-relaxed">
-          Do not panic and do not send any money. Choose one option below to verify the threat in seconds.
+        <p id="heroSubtitle" class="mt-2 text-base sm:text-lg text-slate-700 leading-relaxed">
+          Do not panic and do not transfer any money. Choose one option below to verify the call or message in seconds.
         </p>
       </div>
 
@@ -139,7 +194,7 @@
         <button
           id="panicModeBtn"
           type="button"
-          class="w-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-white shadow-md transition text-left group"
+          class="w-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white shadow-md transition text-left group"
         >
           <div class="flex items-center gap-4">
             <span class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
@@ -148,22 +203,22 @@
               </svg>
             </span>
             <div>
-              <span class="block text-lg sm:text-xl font-extrabold">
+              <span id="panicBtnTitle" class="block text-lg sm:text-xl font-extrabold">
                 I’m on a Police / CBI Video Call Right Now
               </span>
-              <span class="block text-sm sm:text-base text-red-100 font-medium mt-0.5">
+              <span id="panicBtnSub" class="block text-sm sm:text-base text-red-100 font-medium mt-0.5">
                 Tap here immediately for calming help, legal facts &amp; exit script
               </span>
             </div>
           </div>
-          <span class="px-3.5 py-1.5 rounded-xl bg-white text-red-700 font-extrabold text-sm shrink-0 group-hover:scale-105 transition">
+          <span id="panicBtnBadge" class="px-3.5 py-1.5 rounded-xl bg-white text-red-700 font-extrabold text-sm shrink-0 group-hover:scale-105 transition">
             1-Tap Help
           </span>
         </button>
       </div>
     </section>
 
-    <!-- PANIC MODE GROUNDING & 3 LEGAL FACTS PANEL (Hidden until Path 1 clicked) -->
+    <!-- PANIC MODE GROUNDING & 3 LEGAL FACTS PANEL -->
     <section
       id="panicPanel"
       class="hidden bg-emerald-50 border-2 border-emerald-500 rounded-2xl shadow-md p-5 sm:p-7 space-y-6"
@@ -175,8 +230,10 @@
             Slow<br />Breath
           </div>
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Stop &amp; Breathe • You Are Not Under Arrest</span>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+            <span id="panicEyebrow" class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
+              Stop &amp; Breathe • You Are Not Under Arrest
+            </span>
+            <h3 id="panicHeading" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
               This is a fake “Digital Arrest” scam. Hang up now.
             </h3>
             <p id="breathPrompt" class="text-sm sm:text-base font-semibold text-teal-800 mt-1">
@@ -195,28 +252,28 @@
 
       <!-- 3 Unbreakable Legal Facts -->
       <div>
-        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3">
+        <h4 id="factsHeading" class="text-base sm:text-lg font-extrabold text-slate-900 mb-3">
           3 Unbreakable Indian Legal Facts:
         </h4>
         <div class="grid gap-3 sm:grid-cols-3">
           <div class="bg-white rounded-xl p-4 border border-emerald-200 shadow-sm">
             <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 mb-2">Fact 1</span>
-            <p class="text-base font-bold text-slate-900">No Arrests on Video Calls</p>
-            <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+            <p id="fact1Title" class="text-base font-bold text-slate-900">No Arrests on Video Calls</p>
+            <p id="fact1Body" class="text-sm text-slate-700 mt-1 leading-relaxed">
               Indian Police, CBI, ED, Customs, and TRAI <strong>NEVER</strong> arrest people or conduct interrogations over WhatsApp, Skype, or Zoom video calls.
             </p>
           </div>
           <div class="bg-white rounded-xl p-4 border border-emerald-200 shadow-sm">
             <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 mb-2">Fact 2</span>
-            <p class="text-base font-bold text-slate-900">Police Never Ask for Money</p>
-            <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+            <p id="fact2Title" class="text-base font-bold text-slate-900">Police Never Ask for Money</p>
+            <p id="fact2Body" class="text-sm text-slate-700 mt-1 leading-relaxed">
               No court or agency ever asks you to transfer money to an “RBI verification” or “safe custody” account to prove innocence.
             </p>
           </div>
           <div class="bg-white rounded-xl p-4 border border-emerald-200 shadow-sm">
             <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 mb-2">Fact 3</span>
-            <p class="text-base font-bold text-slate-900">Isolation Is a Scam Trick</p>
-            <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+            <p id="fact3Title" class="text-base font-bold text-slate-900">Isolation Is a Scam Trick</p>
+            <p id="fact3Body" class="text-sm text-slate-700 mt-1 leading-relaxed">
               They say “stay on camera and tell nobody” so your family cannot warn you. Real officers always allow family &amp; lawyers.
             </p>
           </div>
@@ -226,7 +283,9 @@
       <!-- Panic Mode Immediate Actions -->
       <div class="bg-white rounded-xl p-4 sm:p-5 border border-emerald-200 space-y-4">
         <div>
-          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Say These Exact Words &amp; Hang Up:</p>
+          <p id="panicSayLabel" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+            Say These Exact Words &amp; Hang Up:
+          </p>
           <p id="panicExitScript" class="text-lg sm:text-xl font-bold text-slate-900 mt-1 leading-snug">
             “I am disconnecting this call right now. I will verify this directly with my local police station and my family. Do not call me again.”
           </p>
@@ -240,7 +299,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
             </svg>
-            <span>Read Reassurance Aloud</span>
+            <span id="panicReadBtnLabel">Read Reassurance Aloud</span>
           </button>
 
           <a
@@ -253,21 +312,28 @@
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.453 3.484 1.328 5l-1.391 5.063 5.188-1.359c1.469.797 3.125 1.219 4.844 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.923-9.969-9.923zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.25-1.672-1.25-3.188s.797-2.266 1.078-2.578c.281-.313.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
             </svg>
-            <span>Alert Family on WhatsApp</span>
+            <span id="panicWaBtnLabel">Alert Family on WhatsApp</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- PATH 3: 3 ONE-CLICK SAMPLE SCAM PRESETS -->
+    <!-- PATH 3: ONE-CLICK SAMPLE PRESETS (3 SCAMS + 1 SAFE MESSAGE TEST) -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+          <h3 id="presetsTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">
             Test in 1 Second: Common Indian Scams
           </h3>
-          <p class="text-sm text-slate-600">Tap any example to analyze it instantly.</p>
+          <p id="presetsSub" class="text-sm text-slate-600">Tap any example to analyze it instantly.</p>
         </div>
+        <button
+          type="button"
+          data-preset="safe"
+          class="preset-btn self-start sm:self-center inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-bold transition"
+        >
+          <span>✓ Test a Safe Message</span>
+        </button>
       </div>
 
       <div class="grid gap-3 sm:grid-cols-3">
@@ -315,22 +381,22 @@
     <!-- PATH 2: PASTE MESSAGE / UPLOAD SCREENSHOT -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
       <div>
-        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+        <h3 id="inputTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">
           Paste What They Said or Upload a Screenshot
         </h3>
-        <p class="text-sm sm:text-base text-slate-600 mt-1">
+        <p id="inputSub" class="text-sm sm:text-base text-slate-600 mt-1">
           Paste an SMS, WhatsApp message, call transcript, or upload a fake CBI/FIR/warrant image.
         </p>
       </div>
 
       <div>
-        <label for="scamInput" class="block text-sm font-bold text-slate-800 mb-2">
+        <label id="inputLabel" for="scamInput" class="block text-sm font-bold text-slate-800 mb-2">
           Message or What the Caller Is Saying
         </label>
         <textarea
           id="scamInput"
           rows="4"
-          placeholder="Example: A man in police uniform on WhatsApp video says my Aadhaar was used for a parcel with illegal drugs and told me not to tell anyone and transfer Rs 50,000 for verification..."
+          placeholder="Example: A man in police uniform on WhatsApp video says my Aadhaar was used for a parcel with illegal drugs and told me not to tell anyone and transfer Rs 50,000..."
           class="w-full p-4 text-base sm:text-lg bg-slate-50 border-2 border-slate-300 rounded-xl focus:bg-white focus:border-teal-600 transition placeholder:text-slate-400"
         ></textarea>
       </div>
@@ -409,7 +475,7 @@
     <section id="resultSection" class="hidden bg-white rounded-2xl border-2 border-slate-300 shadow-md overflow-hidden" aria-live="polite">
       <!-- Top Threat Banner -->
       <div id="threatBanner" class="p-5 sm:p-6 bg-red-50 border-b border-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
+        <div class="flex-1">
           <div class="flex flex-wrap items-center gap-2 mb-2">
             <span id="threatBadge" class="inline-flex items-center px-3.5 py-1 rounded-full text-sm font-extrabold bg-red-600 text-white">
               CRITICAL SCAM ALERT
@@ -438,10 +504,22 @@
       </div>
 
       <div class="p-5 sm:p-7 space-y-6">
-        <!-- API Fallback Notice (only shown if live API errored) -->
+        <!-- API Fallback Notice -->
         <div id="apiErrorNotice" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-sm"></div>
 
-        <!-- Manipulation Tactics Detected -->
+        <!-- Risk Score Meter & Evidence Signals -->
+        <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-extrabold text-slate-800">Scam Risk Meter</span>
+            <span id="riskScoreLabel" class="text-sm font-extrabold text-slate-900">95% Risk</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+            <div id="riskScoreBar" class="h-full rounded-full bg-red-600 transition-all duration-500" style="width: 95%;"></div>
+          </div>
+          <div id="evidenceChips" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
+
+        <!-- Manipulation Tactics / Safety Checks -->
         <div>
           <h4 id="tacticsHeading" class="text-base sm:text-lg font-extrabold text-slate-900 mb-3">
             Manipulation Tactics Detected:
@@ -449,7 +527,7 @@
           <div id="tacticsGrid" class="grid gap-3 sm:grid-cols-2"></div>
         </div>
 
-        <!-- Why It Is Fake -->
+        <!-- Why It Is Fake / Good to Know -->
         <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200">
           <h4 id="whyFakeHeading" class="text-base sm:text-lg font-extrabold text-slate-900 mb-2.5">
             Why You Can Safely Ignore This:
@@ -474,30 +552,33 @@
           <p id="safeExitScriptText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug bg-white p-4 rounded-xl border border-emerald-200"></p>
         </div>
 
-        <!-- WhatsApp Family Alert + National Helpline -->
-        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+        <!-- WhatsApp Family Alert + Call 1930 + Report -->
+        <div class="grid gap-3 sm:grid-cols-3 pt-1">
           <a
             id="whatsappAlertLink"
             href="https://wa.me/?text="
             target="_blank"
             rel="noopener noreferrer"
-            class="flex-1 inline-flex items-center justify-center gap-2.5 px-5 py-4 rounded-xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-base sm:text-lg shadow-sm transition text-center"
+            class="sm:col-span-2 inline-flex items-center justify-center gap-2.5 px-5 py-4 rounded-xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-base sm:text-lg shadow-sm transition text-center"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.453 3.484 1.328 5l-1.391 5.063 5.188-1.359c1.469.797 3.125 1.219 4.844 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.923-9.969-9.923zm5.813 14.125c-.25.703-1.453 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.25-1.672-1.25-3.188s.797-2.266 1.078-2.578c.281-.313.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.422-.469.563-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
             </svg>
-            <span>Alert a Family Member on WhatsApp</span>
+            <span id="whatsappBtnLabel">Alert Family on WhatsApp</span>
           </a>
 
           <a
-            href="https://cybercrime.gov.in"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-900 font-bold text-base transition text-center"
+            href="tel:1930"
+            class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-base transition text-center"
           >
-            <span>Report: Dial <strong>1930</strong> / cybercrime.gov.in</span>
+            <span>📞 Dial 1930</span>
           </a>
         </div>
+
+        <p class="text-xs text-slate-500 text-center">
+          To file an official cybercrime complaint in India, visit
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-semibold">cybercrime.gov.in</a>.
+        </p>
       </div>
     </section>
 
@@ -514,31 +595,83 @@
 
   <script>
     (function () {
-      // ---------- Preset Scam Scenarios ----------
+      // ---------- Bilingual UI Strings (EN / HI) ----------
+      const I18N = {
+        en: {
+          subtitleText: "Digital Arrest & Police/CBI Call Panic Breaker",
+          heroPill: "You Are Safe • Take 10 Seconds",
+          heroTitle: "Scared by a Police, CBI, Bank, or TRAI call?",
+          heroSubtitle: "Do not panic and do not transfer any money. Choose one option below to verify the call or message in seconds.",
+          panicBtnTitle: "I’m on a Police / CBI Video Call Right Now",
+          panicBtnSub: "Tap here immediately for calming help, legal facts & exit script",
+          panicBtnBadge: "1-Tap Help",
+          panicEyebrow: "Stop & Breathe • You Are Not Under Arrest",
+          panicHeading: "This is a fake “Digital Arrest” scam. Hang up now.",
+          factsHeading: "3 Unbreakable Indian Legal Facts:",
+          fact1Title: "No Arrests on Video Calls",
+          fact1Body: "Indian Police, CBI, ED, Customs, and TRAI NEVER arrest people or conduct interrogations over WhatsApp, Skype, or Zoom video calls.",
+          fact2Title: "Police Never Ask for Money",
+          fact2Body: "No court or agency ever asks you to transfer money to an “RBI verification” or “safe custody” account to prove innocence.",
+          fact3Title: "Isolation Is a Scam Trick",
+          fact3Body: "They say “stay on camera and tell nobody” so your family cannot warn you. Real officers always allow family & lawyers.",
+          panicSayLabel: "Say These Exact Words & Hang Up:",
+          panicExitScript: "“I am disconnecting this call right now. I will verify this directly with my local police station and my family. Do not call me again.”",
+          panicReadBtnLabel: "Read Reassurance Aloud",
+          panicWaBtnLabel: "Alert Family on WhatsApp",
+          presetsTitle: "Test in 1 Second: Common Indian Scams",
+          presetsSub: "Tap any example to analyze it instantly.",
+          inputTitle: "Paste What They Said or Upload a Screenshot",
+          inputSub: "Paste an SMS, WhatsApp message, call transcript, or upload a fake CBI/FIR/warrant image.",
+          inputLabel: "Message or What the Caller Is Saying",
+          analyzeBtnText: "Check If This Is a Scam",
+          speechLang: "en-IN"
+        },
+        hi: {
+          subtitleText: "डिजिटल अरेस्ट और फर्जी पुलिस/CBI कॉल से तुरंत सुरक्षा",
+          heroPill: "आप सुरक्षित हैं • 10 सेकंड रुकें",
+          heroTitle: "क्या कोई पुलिस, CBI, बैंक या TRAI के नाम पर डरा रहा है?",
+          heroSubtitle: "घबराएं नहीं और किसी को पैसे न भेजें। नीचे दिए किसी भी विकल्प से तुरंत जांच करें।",
+          panicBtnTitle: "मैं अभी पुलिस / CBI वीडियो कॉल पर हूँ",
+          panicBtnSub: "तुरंत मदद, 3 कानूनी सच और कॉल काटने के शब्द देखने के लिए दबाएं",
+          panicBtnBadge: "तुरंत मदद",
+          panicEyebrow: "रुकें और गहरी सांस लें • आप गिरफ्तार नहीं हैं",
+          panicHeading: "यह नकली “डिजिटल अरेस्ट” स्कैम है। अभी फोन काट दें।",
+          factsHeading: "भारत के 3 अटल कानूनी सच:",
+          fact1Title: "वीडियो कॉल पर कोई गिरफ्तारी नहीं होती",
+          fact1Body: "भारतीय पुलिस, CBI, ED, कस्टम्स या TRAI कभी भी WhatsApp, Skype या Zoom वीडियो कॉल पर गिरफ्तारी या पूछताछ नहीं करते।",
+          fact2Title: "पुलिस कभी पैसे नहीं मांगती",
+          fact2Body: "कोई भी अदालत या सरकारी एजेंसी जांच के नाम पर “RBI वेरिफिकेशन” या “सेफ कस्टडी” खाते में पैसे डालने को नहीं कहती।",
+          fact3Title: "परिवार से छुपाना ठगों की चाल है",
+          fact3Body: "ठग कहते हैं “कैमरे पर रहें और किसी को न बताएं” ताकि घरवाले आपको बचा न सकें। असली पुलिस परिवार से बात करने देती है।",
+          panicSayLabel: "यह वाक्य बोलें और तुरंत फोन काट दें:",
+          panicExitScript: "“मैं अभी यह कॉल काट रहा हूँ। मैं अपने परिवार और नजदीकी पुलिस थाने में जाकर खुद जांच करूँगा। दोबारा कॉल न करें।”",
+          panicReadBtnLabel: "आवाज़ में सुनें",
+          panicWaBtnLabel: "परिवार को WhatsApp अलर्ट भेजें",
+          presetsTitle: "1 सेकंड में जांचें: आम भारतीय स्कैम",
+          presetsSub: "तुरंत टेस्ट करने के लिए किसी भी उदाहरण पर टैप करें।",
+          inputTitle: "उन्होंने क्या कहा वह लिखें या स्क्रीनशॉट डालें",
+          inputSub: "SMS, WhatsApp मैसेज, कॉल की बात लिखें या नकली CBI/FIR फोटो अपलोड करें।",
+          inputLabel: "मैसेज या कॉलर की बात यहाँ लिखें",
+          analyzeBtnText: "जांचें कि यह स्कैम है या नहीं",
+          speechLang: "hi-IN"
+        }
+      };
+
+      // ---------- Preset Scenarios ----------
       const PRESETS = {
         cbi: {
           text: "Caller on WhatsApp video wearing a police uniform says he is Inspector Sharma from Mumbai CBI Crime Branch. He says a FedEx parcel sent using my Aadhaar to Thailand was caught with MDMA drugs and fake passports. He showed an 'Arrest Warrant' PDF, told me I am under 'Digital Arrest', must not cut the video call or tell my children, and must transfer Rs 1,85,000 to an RBI verification account to clear my name.",
           analysis: {
             threatLevel: "CRITICAL",
+            riskScore: 98,
+            signals: ["CBI / Police Impersonation", "Digital Arrest Threat", "WhatsApp Video Call", "Isolation Order", "Money Transfer Demand"],
             scamType: "Fake CBI / Narcotics Parcel “Digital Arrest” Scam",
             verdict: "This is 100% a scam. You are NOT under arrest. Hang up the video call immediately and do not transfer any money.",
             tactics: [
-              {
-                name: "Fake Authority & Uniform",
-                explanation: "Scammers wear fake police/CBI uniforms and use forged RBI or Supreme Court logos to look real on video."
-              },
-              {
-                name: "Isolation Tactic",
-                explanation: "Ordering you to 'stay on camera and tell nobody' stops your family from warning you."
-              },
-              {
-                name: "Artificial Urgency & Fear",
-                explanation: "Threatening immediate arrest for drugs or money laundering pushes you to pay before thinking."
-              },
-              {
-                name: "Financial Extraction Trap",
-                explanation: "Asking for money into a 'verification' or 'safe custody' account is pure theft—you never get it back."
-              }
+              { name: "Fake Authority & Uniform", explanation: "Scammers wear fake police/CBI uniforms and use forged RBI or Supreme Court logos to look real on video." },
+              { name: "Isolation Tactic", explanation: "Ordering you to 'stay on camera and tell nobody' stops your family from warning you." },
+              { name: "Artificial Urgency & Fear", explanation: "Threatening immediate arrest for drugs or money laundering pushes you to pay before thinking." },
+              { name: "Financial Extraction Trap", explanation: "Asking for money into a 'verification' or 'safe custody' account is pure theft—you never get it back." }
             ],
             whyFake: [
               "There is NO such thing as 'Digital Arrest' under Indian law. Police and CBI never arrest or interrogate anyone over WhatsApp or Skype.",
@@ -553,21 +686,14 @@
           text: "URGENT BANK ALERT: Your SBI YONO account and PAN KYC have expired today. Your account will be permanently frozen in 2 hours and Rs 48,000 will be debited. Update immediately at http://sbi-kyc-verify-online.in or share the 6-digit OTP with our bank officer.",
           analysis: {
             threatLevel: "CRITICAL",
+            riskScore: 95,
+            signals: ["Bank KYC Threat", "2-Hour Countdown", "Suspicious Link", "OTP Request"],
             scamType: "Fake Bank KYC / Account Freeze Scam",
             verdict: "This is a fake bank phishing message. Do NOT click the link, do NOT share any OTP, and do NOT install any screen-sharing app.",
             tactics: [
-              {
-                name: "2-Hour Countdown Panic",
-                explanation: "Creating a fake deadline makes you click fast without calling your real bank branch."
-              },
-              {
-                name: "Lookalike Phishing Link",
-                explanation: "Fake websites mimic official bank pages to steal your netbanking password, PIN, and OTP."
-              },
-              {
-                name: "OTP / Credentials Theft",
-                explanation: "Anyone asking for an OTP or remote-access app (like AnyDesk) wants to empty your bank account."
-              }
+              { name: "2-Hour Countdown Panic", explanation: "Creating a fake deadline makes you click fast without calling your real bank branch." },
+              { name: "Lookalike Phishing Link", explanation: "Fake websites mimic official bank pages to steal your netbanking password, PIN, and OTP." },
+              { name: "OTP / Credentials Theft", explanation: "Anyone asking for an OTP or remote-access app (like AnyDesk) wants to empty your bank account." }
             ],
             whyFake: [
               "Banks in India never ask for KYC updates via random web links or ask for your OTP, PIN, or CVV over the phone.",
@@ -582,21 +708,14 @@
           text: "Automated call says: 'This is TRAI (Telecom Regulatory Authority of India). All mobile numbers registered on your Aadhaar will be deactivated in 2 hours due to illegal harassment messages sent from your SIM. Press 9 immediately to speak to our officer and avoid police arrest.'",
           analysis: {
             threatLevel: "CRITICAL",
+            riskScore: 96,
+            signals: ["TRAI Impersonation", "SIM Deactivation Threat", "Press 9 Robocall Trap", "2-Hour Urgency"],
             scamType: "Fake TRAI SIM Deactivation & Police Transfer Scam",
             verdict: "This is a classic scam call. TRAI NEVER calls citizens to disconnect SIM cards. Hang up immediately.",
             tactics: [
-              {
-                name: "Robocall 'Press 9' Hook",
-                explanation: "An automated voice scares you into pressing 9, which connects you to a fake 'police officer' for a Digital Arrest scam."
-              },
-              {
-                name: "Fake Government Agency",
-                explanation: "TRAI regulates telecom companies—it does not monitor individual SIMs or arrest people."
-              },
-              {
-                name: "Artificial Urgency",
-                explanation: "Saying your phone will stop working in 2 hours forces panic before you can ask a family member."
-              }
+              { name: "Robocall 'Press 9' Hook", explanation: "An automated voice scares you into pressing 9, which connects you to a fake 'police officer' for a Digital Arrest scam." },
+              { name: "Fake Government Agency", explanation: "TRAI regulates telecom companies—it does not monitor individual SIMs or arrest people." },
+              { name: "Artificial Urgency", explanation: "Saying your phone will stop working in 2 hours forces panic before you can ask a family member." }
             ],
             whyFake: [
               "TRAI has issued official public warnings stating it NEVER makes phone calls or sends notices about disconnecting mobile numbers.",
@@ -606,22 +725,48 @@
             safeExitScript: "I know TRAI never calls to disconnect mobile numbers. I am hanging up and checking directly with my mobile store.",
             whatsappAlertText: "FYI: I just received a fake TRAI 'SIM deactivation in 2 hours' scam call. I hung up without pressing 9. Just letting the family know."
           }
+        },
+        safe: {
+          text: "Hi Maa, I reached the office safely. Don't forget your evening walk and medicine—will call you at 7 PM after work.",
+          analysis: {
+            threatLevel: "LOW",
+            riskScore: 5,
+            signals: ["No Threat Signals", "No Money / OTP Request", "No Suspicious Links"],
+            scamType: "No Scam Indicators Detected",
+            verdict: "This message looks completely normal and safe. No Digital Arrest, fake authority, urgency, or money/OTP traps were found.",
+            tactics: [
+              { name: "No Fake Authority Found", explanation: "No Police, CBI, ED, Customs, or TRAI impersonation or arrest threats detected." },
+              { name: "No Urgency or Financial Trap", explanation: "No countdown warnings, secrecy orders, OTP requests, or suspicious links detected." }
+            ],
+            whyFake: [
+              "Nothing in this message matches known Indian call or SMS scam patterns.",
+              "If it is from an unfamiliar number asking for money later, always confirm by calling the person directly.",
+              "You can still add a free Gemini API key in Settings for deeper context checks on screenshots."
+            ],
+            safeExitScript: "Thank you for the update! Talk to you soon.",
+            whatsappAlertText: "Just checked a message on Kavach — it looks completely safe, no scam signs found."
+          }
         }
       };
 
       // ---------- DOM Elements ----------
+      const langEnBtn = document.getElementById("langEnBtn");
+      const langHiBtn = document.getElementById("langHiBtn");
       const modeBadge = document.getElementById("modeBadge");
       const toggleApiDrawerBtn = document.getElementById("toggleApiDrawerBtn");
       const apiDrawer = document.getElementById("apiDrawer");
       const geminiApiKeyInput = document.getElementById("geminiApiKey");
       const saveKeyBtn = document.getElementById("saveKeyBtn");
       const clearKeyBtn = document.getElementById("clearKeyBtn");
+      const familyPhoneInput = document.getElementById("familyPhoneInput");
+      const saveFamilyBtn = document.getElementById("saveFamilyBtn");
 
       const panicModeBtn = document.getElementById("panicModeBtn");
       const panicPanel = document.getElementById("panicPanel");
       const closePanicBtn = document.getElementById("closePanicBtn");
       const breathPrompt = document.getElementById("breathPrompt");
       const panicReadAloudBtn = document.getElementById("panicReadAloudBtn");
+      const panicWhatsappBtn = document.getElementById("panicWhatsappBtn");
 
       const scamInput = document.getElementById("scamInput");
       const imageInput = document.getElementById("imageInput");
@@ -644,27 +789,75 @@
       const scamTypeHeading = document.getElementById("scamTypeHeading");
       const verdictText = document.getElementById("verdictText");
       const apiErrorNotice = document.getElementById("apiErrorNotice");
+      const riskScoreLabel = document.getElementById("riskScoreLabel");
+      const riskScoreBar = document.getElementById("riskScoreBar");
+      const evidenceChips = document.getElementById("evidenceChips");
       const tacticsHeading = document.getElementById("tacticsHeading");
       const tacticsGrid = document.getElementById("tacticsGrid");
       const whyFakeHeading = document.getElementById("whyFakeHeading");
       const whyFakeList = document.getElementById("whyFakeList");
-      const exitScriptBox = document.getElementById("exitScriptBox");
       const exitScriptHeading = document.getElementById("exitScriptHeading");
       const safeExitScriptText = document.getElementById("safeExitScriptText");
       const copyScriptBtn = document.getElementById("copyScriptBtn");
       const whatsappAlertLink = document.getElementById("whatsappAlertLink");
+      const whatsappBtnLabel = document.getElementById("whatsappBtnLabel");
       const readAloudBtn = document.getElementById("readAloudBtn");
       const readAloudLabel = document.getElementById("readAloudLabel");
 
       // ---------- App State ----------
-      let uploadedImage = null; // { base64: string, mimeType: string, name: string }
+      let currentLang = "en";
+      let uploadedImage = null;
       let lastResult = null;
       let isSpeaking = false;
       let breathInterval = null;
 
-      // ---------- API Key Management (Session Only) ----------
+      // ---------- Language Switching ----------
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const dict = I18N[lang] || I18N.en;
+        Object.keys(dict).forEach((id) => {
+          if (id === "speechLang") return;
+          const el = document.getElementById(id);
+          if (el) el.textContent = dict[id];
+        });
+
+        if (lang === "hi") {
+          langHiBtn.className = "px-2.5 py-1 rounded-md text-xs font-extrabold bg-white text-teal-800 shadow-sm transition";
+          langEnBtn.className = "px-2.5 py-1 rounded-md text-xs font-extrabold text-slate-600 hover:text-slate-900 transition";
+        } else {
+          langEnBtn.className = "px-2.5 py-1 rounded-md text-xs font-extrabold bg-white text-teal-800 shadow-sm transition";
+          langHiBtn.className = "px-2.5 py-1 rounded-md text-xs font-extrabold text-slate-600 hover:text-slate-900 transition";
+        }
+      }
+
+      langEnBtn.addEventListener("click", () => applyLanguage("en"));
+      langHiBtn.addEventListener("click", () => applyLanguage("hi"));
+
+      // ---------- Settings: API Key + Family WhatsApp Number ----------
       function getApiKey() {
         return (sessionStorage.getItem("kavach_gemini_key") || "").trim();
+      }
+
+      function getFamilyPhone() {
+        const raw = (localStorage.getItem("kavach_family_phone") || "").replace(/\D/g, "");
+        if (raw.length === 10) return "91" + raw;
+        if (raw.length >= 11) return raw;
+        return "";
+      }
+
+      function buildWhatsAppUrl(message) {
+        const phone = getFamilyPhone();
+        const encoded = encodeURIComponent(message);
+        return phone ? `https://wa.me/${phone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+      }
+
+      function refreshWhatsAppButtons() {
+        const panicMsg = "URGENT: Someone is calling me claiming to be Police/CBI and threatening digital arrest. I am safe and hanging up. Please call me right now.";
+        panicWhatsappBtn.href = buildWhatsAppUrl(panicMsg);
+        const savedPhone = getFamilyPhone();
+        const suffix = savedPhone ? ` (+${savedPhone})` : "";
+        document.getElementById("panicWaBtnLabel").textContent = (I18N[currentLang].panicWaBtnLabel) + suffix;
+        whatsappBtnLabel.textContent = "Alert Family on WhatsApp" + suffix;
       }
 
       function updateModeUI() {
@@ -675,7 +868,7 @@
           clearKeyBtn.classList.remove("hidden");
         } else {
           modeBadge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-teal-50 text-teal-800 border border-teal-200";
-          modeBadge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>Demo Mode (No API Key Needed)';
+          modeBadge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>Demo Mode (No Key Needed)';
           clearKeyBtn.classList.add("hidden");
         }
       }
@@ -687,11 +880,8 @@
 
       saveKeyBtn.addEventListener("click", () => {
         const val = geminiApiKeyInput.value.trim();
-        if (!val) {
-          sessionStorage.removeItem("kavach_gemini_key");
-        } else {
-          sessionStorage.setItem("kavach_gemini_key", val);
-        }
+        if (!val) sessionStorage.removeItem("kavach_gemini_key");
+        else sessionStorage.setItem("kavach_gemini_key", val);
         updateModeUI();
         apiDrawer.classList.add("hidden");
         toggleApiDrawerBtn.setAttribute("aria-expanded", "false");
@@ -703,12 +893,26 @@
         updateModeUI();
       });
 
-      if (getApiKey()) {
-        geminiApiKeyInput.value = getApiKey();
+      saveFamilyBtn.addEventListener("click", () => {
+        const digits = familyPhoneInput.value.replace(/\D/g, "");
+        if (!digits) {
+          localStorage.removeItem("kavach_family_phone");
+        } else {
+          localStorage.setItem("kavach_family_phone", digits);
+        }
+        refreshWhatsAppButtons();
+        saveFamilyBtn.textContent = "Saved!";
+        setTimeout(() => { saveFamilyBtn.textContent = "Save SOS"; }, 1600);
+      });
+
+      if (getApiKey()) geminiApiKeyInput.value = getApiKey();
+      if (localStorage.getItem("kavach_family_phone")) {
+        familyPhoneInput.value = localStorage.getItem("kavach_family_phone");
       }
       updateModeUI();
+      refreshWhatsAppButtons();
 
-      // ---------- Speech Synthesis (Read Aloud) ----------
+      // ---------- Speech Synthesis ----------
       function stopSpeaking() {
         if ("speechSynthesis" in window) {
           window.speechSynthesis.cancel();
@@ -717,20 +921,19 @@
         readAloudLabel.textContent = "Read Aloud";
       }
 
-      function speakText(text, onDone) {
+      function speakText(text) {
         if (!("speechSynthesis" in window)) {
           alert("Read Aloud is not supported in this browser. Please read the highlighted Safe Exit Script on screen.");
           return;
         }
         stopSpeaking();
         const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = "en-IN";
-        utterance.rate = 0.93;
+        utterance.lang = (I18N[currentLang] && I18N[currentLang].speechLang) || "en-IN";
+        utterance.rate = 0.92;
         utterance.pitch = 1.0;
         utterance.onend = () => {
           isSpeaking = false;
           readAloudLabel.textContent = "Read Aloud";
-          if (onDone) onDone();
         };
         utterance.onerror = () => {
           isSpeaking = false;
@@ -743,16 +946,23 @@
       // ---------- Path 1: 1-Tap Panic Mode ----------
       function startBreathingCoach() {
         if (breathInterval) clearInterval(breathInterval);
-        const steps = [
+        const stepsEn = [
           "Breathe in slowly for 4 seconds…",
           "Hold gently… you are completely safe…",
           "Breathe out slowly for 4 seconds…"
         ];
+        const stepsHi = [
+          "4 सेकंड तक धीरे-धीरे सांस अंदर लें…",
+          "थोड़ा रुकें… आप बिल्कुल सुरक्षित हैं…",
+          "4 सेकंड तक धीरे-धीरे सांस बाहर छोड़ें…"
+        ];
         let idx = 0;
-        breathPrompt.textContent = steps[0];
+        const list = currentLang === "hi" ? stepsHi : stepsEn;
+        breathPrompt.textContent = list[0];
         breathInterval = setInterval(() => {
-          idx = (idx + 1) % steps.length;
-          breathPrompt.textContent = steps[idx];
+          const activeList = currentLang === "hi" ? stepsHi : stepsEn;
+          idx = (idx + 1) % activeList.length;
+          breathPrompt.textContent = activeList[idx];
         }, 2800);
       }
 
@@ -769,11 +979,9 @@
       });
 
       panicReadAloudBtn.addEventListener("click", () => {
-        const message =
-          "Stop and take a slow breath. You are not under arrest. " +
-          "Indian Police, CBI, and TRAI never arrest people or question anyone over WhatsApp or Skype video calls. " +
-          "Never send money to clear your name. Say this out loud and hang up now: " +
-          document.getElementById("panicExitScript").textContent;
+        const message = currentLang === "hi"
+          ? "रुकें और गहरी सांस लें। आप गिरफ्तार नहीं हैं। भारतीय पुलिस, CBI और TRAI कभी वीडियो कॉल पर गिरफ्तारी नहीं करते और कभी पैसे नहीं मांगते। अब यह बोलकर फोन काट दें: " + document.getElementById("panicExitScript").textContent
+          : "Stop and take a slow breath. You are not under arrest. Indian Police, CBI, and TRAI never arrest people over WhatsApp or Skype video calls and never ask for money. Say this out loud and hang up now: " + document.getElementById("panicExitScript").textContent;
         speakText(message);
       });
 
@@ -791,9 +999,8 @@
         const reader = new FileReader();
         reader.onload = () => {
           const dataUrl = reader.result;
-          const base64 = dataUrl.split(",")[1];
           uploadedImage = {
-            base64,
+            base64: dataUrl.split(",")[1],
             mimeType: file.type || "image/png",
             name: file.name
           };
@@ -844,9 +1051,13 @@
         });
       });
 
-      // ---------- Demo Mode Fallback Classifier ----------
-      function hasWord(text, patterns) {
-        return patterns.some((re) => re.test(text));
+      // ---------- Demo Mode Classifier (Calibrated Indian Scam + Safe Classifier) ----------
+      function matchSignals(text, rules) {
+        const matched = [];
+        for (const [label, regex] of rules) {
+          if (regex.test(text)) matched.push(label);
+        }
+        return matched;
       }
 
       function runDemoAnalysis(text, hasImage, presetKey) {
@@ -856,241 +1067,251 @@
 
         const lower = (text || "").toLowerCase();
 
-        // 1. Digital Arrest / Fake Police / CBI / Customs / Narcotics
-        const cbiStrong = hasWord(lower, [
-          /\bdigital arrest\b/,
-          /\barrest warrant\b/,
-          /\bcbi\b/,
-          /\bnarcotics\b/,
-          /\bmoney laundering\b/,
-          /\benforcement directorate\b/,
-          /\bmdma\b/
-        ]);
-        const cbiAuthority = hasWord(lower, [
-          /\bpolice\b/,
-          /\bcustoms\b/,
-          /\bcyber ?cell\b/,
-          /\bsupreme court\b/,
-          /\bfedex\b/,
-          /\bdhl\b/,
-          /\bfir\b/,
-          /\bwarrant\b/,
-          /\binspector\b/,
-          /\brbi\b/
-        ]);
-        const threatOrPressure = hasWord(lower, [
-          /\barrest\b/,
-          /\bvideo ?call\b/,
-          /\bskype\b/,
-          /\bwhatsapp video\b/,
-          /\bstay on (the )?(call|video|camera)\b/,
-          /\bdo not (tell|cut|disconnect)\b/,
-          /\bdon't (tell|cut|disconnect)\b/,
-          /\btell nobody\b/,
-          /\bverification account\b/,
-          /\bsafe custody\b/,
-          /\bdrugs\b/,
-          /\billegal\b/,
-          /\btransfer\b/,
-          /\bmoney\b/,
-          /\bparcel\b/,
-          /\baadhaar\b/
-        ]);
-
-        if (cbiStrong || (cbiAuthority && threatOrPressure)) {
-          return PRESETS.cbi.analysis;
-        }
-
-        // 2. Fake TRAI / SIM Deactivation
-        const traiMention = hasWord(lower, [/\btrai\b/, /\btelecom regulatory\b/]);
-        const simThreat = hasWord(lower, [
-          /\bsim\b/,
-          /\bmobile number(s)?\b/,
-          /\bdeactivat(e|ed|ion)\b/,
-          /\bdisconnect(ed|ion)?\b/,
-          /\bpress 9\b/
-        ]);
-        if ((traiMention && simThreat) || (hasWord(lower, [/\bpress 9\b/]) && simThreat)) {
-          return PRESETS.trai.analysis;
-        }
-
-        // 3. Fake Bank KYC / Phishing / OTP Theft
-        const bankContext = hasWord(lower, [
-          /\bkyc\b/,
-          /\bbank\b/,
-          /\bsbi\b/,
-          /\bhdfc\b/,
-          /\bicici\b/,
-          /\baxis\b/,
-          /\byono\b/,
-          /\bupi\b/,
-          /\baccount\b/,
-          /\bdebit card\b/,
-          /\bcredit card\b/,
-          /\bpan card\b/
-        ]);
-        const phishingOrExtraction = hasWord(lower, [
-          /\botp\b/,
-          /\bcvv\b/,
-          /\bpin\b/,
-          /\bfreez(e|ed)\b/,
-          /\bfrozen\b/,
-          /\bblock(ed)?\b/,
-          /\bsuspend(ed)?\b/,
-          /\bexpir(e|ed|ing)\b/,
-          /\banydesk\b/,
-          /\bteamviewer\b/,
-          /\bscreen ?shar(e|ing)\b/,
-          /https?:\/\/\S+/,
-          /\bupdate immediately\b/,
-          /\bverify now\b/,
-          /\b2 hours\b/,
-          /\b24 hours\b/
-        ]);
-
-        if (bankContext && phishingOrExtraction) {
-          return PRESETS.kyc.analysis;
-        }
-
-        // 4. Screenshot-only upload without text
-        if (hasImage && !lower.trim()) {
+        // 0. Family Emergency / AI Voice-Clone check (before Police/CBI unless explicit CBI/Digital Arrest)
+        const familyEmergency = /\b(son|daughter|brother|sister|husband|wife|father|mother|accident|hospital)\b/.test(lower);
+        const moneyAsk = /\b(send money|send \d+|transfer|gpay|paytm|phonepe|upi|pay|rs\.?|₹)\b/.test(lower);
+        if (familyEmergency && moneyAsk && /\b(urgent|immediately|now|help|emergency|arrest|hospital|lockup)\b/.test(lower) && !/\b(digital arrest|cbi|narcotics)\b/.test(lower)) {
           return {
             threatLevel: "HIGH",
-            scamType: "Uploaded Notice / Screenshot — Verify Before Acting",
-            verdict: "Scammers often send forged FIRs, CBI letters, RBI seals, and arrest warrants as images on WhatsApp. Do NOT pay or share OTPs until verified independently (add a Gemini API key in the top bar for live image reading).",
+            riskScore: 88,
+            signals: ["Emergency Impersonation", "Urgent Money Request", "Unverified Caller"],
+            scamType: "Suspected AI Voice-Clone / Emergency Money Scam",
+            verdict: "Pause before sending a single rupee! Scammers use AI voice cloning or fake 'hospital/police emergency' calls to panic parents into instant UPI transfers.",
             tactics: [
-              {
-                name: "Forged Seals & Letterheads",
-                explanation: "Fraudsters copy government emblems, police stamps, and fake case numbers into screenshots to intimidate victims."
-              },
-              {
-                name: "Psychological Shock",
-                explanation: "Sending a scary 'warrant' image makes people panic and follow instructions without checking."
-              },
-              {
-                name: "Secrecy Pressure",
-                explanation: "They often warn that sharing the image with family is 'contempt of court'—that is a lie."
-              }
+              { name: "Emotional Shock", explanation: "Claiming a loved one is in an accident or police lockup shuts down logical checking." },
+              { name: "Urgent UPI Transfer", explanation: "Demanding instant payment to an unfamiliar UPI ID before you can verify." }
             ],
             whyFake: [
-              "Indian courts, CBI, and Police do NOT serve legal arrest warrants or demand fines over WhatsApp images.",
-              "Real legal summons come via physical registered post or official local police visit—never via WhatsApp payment demands.",
-              "Show this screenshot to a family member or add a free Gemini API key above to inspect the image pixels directly."
+              "Always hang up and call your family member directly on their saved phone number first.",
+              "If someone says 'my phone broke, send to my friend's UPI', treat it as a scam until verified on video or with another relative."
             ],
-            safeExitScript: "I do not accept legal notices or payment demands sent as WhatsApp images. I am disconnecting and verifying this with my family and local police.",
-            whatsappAlertText: "URGENT: Someone sent me a suspicious official notice/warrant screenshot trying to scare me. Kavach flagged it for verification. Please call me right now."
+            safeExitScript: "I am calling my family member on their saved number right now before sending any money.",
+            whatsappAlertText: "URGENT: Someone called claiming a family emergency and asking for urgent money. I am calling you directly to verify."
           };
         }
 
-        // 5. General Social-Engineering / Phishing / Urgency Scoring
-        const urgencySignals = hasWord(lower, [
-          /\burgent\b/,
-          /\bimmediately\b/,
-          /\blast warning\b/,
-          /\blegal action\b/,
-          /\barrest\b/,
-          /\bjail\b/,
-          /\bwarrant\b/,
-          /\bsuspend(ed)?\b/,
-          /\bblock(ed)?\b/,
-          /\bfrozen\b/,
-          /\bpenalty\b/,
-          /\bwithin \d+ hour(s)?\b/
+        // 1. Digital Arrest / Fake Police / CBI / Customs / Cyber Cell / Court / Hinglish
+        const cbiStrong = matchSignals(lower, [
+          ["Digital Arrest Phrase", /\bdigital arrest\b/],
+          ["Fake Arrest Warrant", /\barrest warrant\b/],
+          ["CBI Impersonation", /\bcbi\b/],
+          ["Narcotics / NCB Claim", /\b(narcotics|ncb|mdma)\b/],
+          ["Money Laundering Claim", /\bmoney laundering\b/],
+          ["ED Claim", /\benforcement directorate\b/],
+          ["Cyber Crime Claim", /\bcyber ?(crime|cell)\b/],
+          ["Crime Branch Claim", /\bcrime branch\b/]
         ]);
-        const credentialOrMoneySignals = hasWord(lower, [
-          /\botp\b/,
-          /\bcvv\b/,
-          /\bpassword\b/,
-          /\btransfer (money|rs|₹)\b/,
-          /\bsend (money|rs|₹)\b/,
-          /\bpay now\b/,
-          /\bscan (this )?qr\b/,
-          /\banydesk\b/,
-          /\bteamviewer\b/,
-          /\blottery\b/,
-          /\byou (have )?won\b/,
-          /\bclaim (your )?(prize|refund)\b/,
-          /https?:\/\/\S+/
+        const authorityHits = matchSignals(lower, [
+          ["Police / Officer Claim", /\b(police|inspector|constable|dsp|ips|thana)\b/],
+          ["Customs / Courier Claim", /\b(customs|fedex|dhl|courier|parcel|package)\b/],
+          ["Court / FIR / Notice", /\b(supreme court|high court|magistrate|warrant|fir|summons?)\b/],
+          ["RBI / Tax / Aadhaar Claim", /\b(rbi|income tax|aadhaar)\b/]
         ]);
-        const secrecySignals = hasWord(lower, [
-          /\bdo not tell\b/,
-          /\bdon't tell\b/,
-          /\btell anyone\b/,
-          /\btell nobody\b/,
-          /\bkeep (it |this )?secret\b/,
-          /\bstay on (the )?(call|video)\b/
+        const coercionHits = matchSignals(lower, [
+          ["Arrest / Jail Threat", /\b(arrest|jail|lockup|seized|giraftar|case registered)\b/],
+          ["Video Call Pressure", /\b(video ?call|skype|whatsapp video|stay on (the )?(call|video|camera))\b/],
+          ["Secrecy / Isolation Order", /\b(do not tell|don't tell|tell nobody|tell anyone|keep secret|mat batana|do not cut|don't cut)\b/],
+          ["Drugs / Illegal Claim", /\b(drugs|illegal|contraband|passport)\b/],
+          ["Money / Verification Transfer", /\b(transfer|verification account|safe custody|fine|penalty|bail|paise|rs\.?|₹)\b/]
         ]);
 
-        const signalCount = [urgencySignals, credentialOrMoneySignals, secrecySignals].filter(Boolean).length;
+        if (cbiStrong.length > 0 && (authorityHits.length > 0 || coercionHits.length > 0 || cbiStrong.length >= 2)) {
+          return {
+            ...PRESETS.cbi.analysis,
+            signals: [...new Set([...cbiStrong, ...authorityHits, ...coercionHits])].slice(0, 5)
+          };
+        }
+        if (cbiStrong.length === 1 && !lower.includes("article") && !lower.includes("news")) {
+          return {
+            ...PRESETS.cbi.analysis,
+            signals: cbiStrong
+          };
+        }
+        if (authorityHits.length > 0 && coercionHits.length > 0) {
+          return {
+            ...PRESETS.cbi.analysis,
+            signals: [...new Set([...authorityHits, ...coercionHits])].slice(0, 5)
+          };
+        }
 
-        if (signalCount >= 2) {
+        // 2. Fake TRAI / SIM / Electricity Utility Disconnection
+        const traiHits = matchSignals(lower, [
+          ["TRAI / Telecom Claim", /\b(trai|telecom regulatory|dot)\b/],
+          ["SIM / Number Disconnect", /\b(sim|mobile number(s)?|deactivat(e|ed|ion)|disconnect(ed|ion)?|press 9)\b/]
+        ]);
+        if (traiHits.length >= 2 || (/\bpress 9\b/.test(lower) && /\b(sim|disconnect|deactivat|police|arrest)\b/.test(lower))) {
+          return {
+            ...PRESETS.trai.analysis,
+            signals: traiHits
+          };
+        }
+
+        const utilityHits = matchSignals(lower, [
+          ["Electricity / Utility Bill", /\b(electricity|bijli|power|gas|water) ?(bill|meter|connection)?\b/],
+          ["Disconnection Threat", /\b(disconnect(ed)?|cut off|cut tonight|tonight|within \d+ hour|2 hours|call (this|the) number|update bill)\b/]
+        ]);
+        if (utilityHits.length >= 2) {
+          return {
+            threatLevel: "CRITICAL",
+            riskScore: 92,
+            signals: utilityHits,
+            scamType: "Fake Electricity / Utility Disconnection Scam",
+            verdict: "This is a fake utility disconnection scam. Electricity boards never send personal mobile numbers on SMS/WhatsApp threatening to cut power tonight.",
+            tactics: [
+              { name: "Tonight Disconnection Panic", explanation: "Threatening to cut electricity at night forces people to call a scammer's personal number immediately." },
+              { name: "Remote-Access / Payment Trap", explanation: "Once you call, they ask you to install AnyDesk/TeamViewer or pay via a fake link to steal from your bank." }
+            ],
+            whyFake: [
+              "Official power companies (BESCOM, MSEB, Tata Power, BSES, etc.) send bills through official portals—never via personal 10-digit WhatsApp numbers.",
+              "Check your electricity meter status directly in your official provider app or Paytm/GPay bill section.",
+              "Never install screen-sharing apps or pay a 'verification fee' to stop disconnection."
+            ],
+            safeExitScript: "I check and pay electricity bills only on the official provider app. I am disconnecting now.",
+            whatsappAlertText: "Heads up: I received a fake 'electricity will be disconnected tonight' scam message. Kavach flagged it—do not call the number in it."
+          };
+        }
+
+        // 3. Fake Bank KYC / APK / Screen-Share / OTP Theft
+        const bankHits = matchSignals(lower, [
+          ["Bank / Account Reference", /\b(kyc|bank|sbi|hdfc|icici|axis|pnb|yono|upi|gpay|phonepe|paytm|account|debit card|credit card|pan card|netbanking)\b/]
+        ]);
+        const phishingHits = matchSignals(lower, [
+          ["OTP / PIN / CVV Request", /\b(otp|cvv|pin|password)\b/],
+          ["Account Freeze Threat", /\b(freez(e|ed)|frozen|block(ed)?|suspend(ed)?|expir(e|ed|ing)|debited)\b/],
+          ["Remote Screen-Share App", /\b(anydesk|teamviewer|quicksupport|rustdesk|screen ?shar(e|ing)|\.apk)\b/],
+          ["Suspicious Link", /https?:\/\/\S+|bit\.ly\/\S+/],
+          ["Countdown Urgency", /\b(update immediately|verify now|2 hours|24 hours|today)\b/]
+        ]);
+
+        if ((bankHits.length > 0 && phishingHits.length > 0) || /\b(anydesk|teamviewer|quicksupport|rustdesk)\b|\.apk\b/.test(lower)) {
+          return {
+            ...PRESETS.kyc.analysis,
+            signals: [...bankHits, ...phishingHits].slice(0, 5)
+          };
+        }
+
+        // 4. Lottery / Prize / Refund Scams
+        const lotteryHits = matchSignals(lower, [
+          ["Prize / Lottery Hook", /\b(lottery|kbc|jackpot|you (have )?won|prize|lucky draw|tax refund|cashback)\b/],
+          ["Action / Fee / Link", /\b(claim|pay|fee|processing|click|bank|upi)\b|https?:\/\/\S+/]
+        ]);
+        if (lotteryHits.length >= 2) {
           return {
             threatLevel: "HIGH",
+            riskScore: 86,
+            signals: lotteryHits,
+            scamType: "Fake Lottery / Prize / Refund Scam",
+            verdict: "This is a fake prize or refund scam. You never have to pay a 'processing fee' or share bank details to receive legitimate money.",
+            tactics: [
+              { name: "Too-Good-To-Be-True Reward", explanation: "Promising big cash prizes or refunds from a contest you never entered." },
+              { name: "Advance Fee / Phishing", explanation: "Extracting small 'registration fees' or bank/OTP details." }
+            ],
+            whyFake: [
+              "Genuine refunds and prizes never ask you to pay money first or enter your UPI PIN to 'receive' funds.",
+              "Entering a UPI PIN ALWAYS sends money out—it is never required to receive money."
+            ],
+            safeExitScript: "I do not claim unexpected prizes or refunds. Do not message me again.",
+            whatsappAlertText: "Heads up: I got a fake lottery/refund message asking me to claim money. Kavach flagged it as a scam."
+          };
+        }
+
+        // 5. Screenshot-only upload without text
+        if (hasImage && !lower.trim()) {
+          return {
+            threatLevel: "HIGH",
+            riskScore: 80,
+            signals: ["Image Uploaded", "Visual Verification Needed"],
+            scamType: "Uploaded Notice / Screenshot — Verify Before Acting",
+            verdict: "Scammers often send forged FIRs, CBI letters, RBI seals, and arrest warrants as images on WhatsApp. Do NOT pay or share OTPs until verified independently (add a Gemini API key in Settings for live image inspection).",
+            tactics: [
+              { name: "Forged Seals & Letterheads", explanation: "Fraudsters copy government emblems, police stamps, and fake case numbers into screenshots to intimidate victims." },
+              { name: "Psychological Shock", explanation: "Sending a scary 'warrant' image makes people panic and follow instructions without checking." }
+            ],
+            whyFake: [
+              "Indian courts, CBI, and Police do NOT serve legal arrest warrants or demand fines over WhatsApp images.",
+              "Show this screenshot to a family member or add a free Gemini API key in Settings to inspect the image text directly."
+            ],
+            safeExitScript: "I do not accept legal notices or payment demands sent as WhatsApp images. I am disconnecting and verifying this with my family.",
+            whatsappAlertText: "URGENT: Someone sent me an official-looking notice/warrant screenshot. Kavach advised verifying with you before responding—please call me."
+          };
+        }
+
+        // 6. General Multi-Signal Risk Scoring (distinguishes ambiguous vs clear scam vs safe)
+        const urgencyHits = matchSignals(lower, [
+          ["Urgency Language", /\b(urgent|immediately|last warning|legal action|within \d+ hour(s)?|right now)\b/],
+          ["Threat / Penalty", /\b(arrest|jail|warrant|suspend(ed)?|block(ed)?|frozen|penalty|fine|court)\b/]
+        ]);
+        const extractionHits = matchSignals(lower, [
+          ["Credential / App Request", /\b(otp|cvv|pin|password|anydesk|teamviewer|screen ?shar)\b/],
+          ["Money / QR Request", /\b(transfer|send (money|rs|₹)|pay now|scan (this )?qr|gpay|paytm|upi)\b/],
+          ["Web Link", /https?:\/\/\S+/]
+        ]);
+        const secrecyHits = matchSignals(lower, [
+          ["Secrecy Pressure", /\b(do not tell|don't tell|tell anyone|tell nobody|keep (it |this )?secret|mat batana)\b/]
+        ]);
+
+        const allGeneralSignals = [...urgencyHits, ...extractionHits, ...secrecyHits];
+
+        if (allGeneralSignals.length >= 2) {
+          return {
+            threatLevel: "HIGH",
+            riskScore: 84,
+            signals: allGeneralSignals.slice(0, 5),
             scamType: "High-Risk Pressure / Phishing Scam",
             verdict: "Multiple scam warning signs were detected (urgency, secrecy, or requests for links/money/OTPs). Do not click links, pay, or share codes.",
             tactics: [
-              {
-                name: "Artificial Urgency",
-                explanation: "Trying to rush you into acting immediately without consulting family."
-              },
-              {
-                name: "Secrecy or Extraction",
-                explanation: "Asking for OTPs, remote access, suspicious links, or money transfers under pressure."
-              }
+              { name: "Artificial Urgency", explanation: "Trying to rush you into acting immediately without consulting family." },
+              { name: "Secrecy or Extraction", explanation: "Asking for OTPs, suspicious links, or money transfers under pressure." }
             ],
             whyFake: [
-              "Genuine banks and government agencies never force immediate payments or OTP sharing over phone calls or chat.",
-              "Always hang up and call the official helpline or a trusted family member before taking any action.",
-              "If anyone asks you to keep a call secret, it is guaranteed to be a scam."
+              "Genuine banks and government agencies never force immediate payments or OTP sharing over calls or chat.",
+              "Always hang up and call the official helpline or a trusted family member before taking any action."
             ],
             safeExitScript: "I am hanging up now and will verify this directly through official channels with my family. Do not call again.",
             whatsappAlertText: "Hi, someone contacted me with an urgent threat/request and Kavach flagged high-risk scam signals. Please call me when you see this."
           };
         }
 
-        if (signalCount === 1) {
+        // Ambiguous single clue OR vague mention of an unknown police/bank caller
+        const vagueCallerWarning = /\b(police|cbi|trai|unknown caller|scam|fraud|suspicious)\b/.test(lower);
+        if (allGeneralSignals.length === 1 || vagueCallerWarning) {
+          const signals = allGeneralSignals.length ? allGeneralSignals : ["Needs More Details"];
           return {
             threatLevel: "MEDIUM",
-            scamType: "Unverified Request or Link — Check Before Acting",
-            verdict: "This message contains a link, urgency cue, or payment/OTP mention. It might be legitimate if you expected it, or phishing if unexpected—verify with the sender first.",
+            riskScore: 52,
+            signals,
+            scamType: "Needs Verification — Check Before Acting",
+            verdict: "This mentions a link, payment, authority, or unknown request. If unexpected, do NOT act yet—verify directly using an official number or ask a family member.",
             tactics: [
-              {
-                name: "Needs Independent Verification",
-                explanation: "Unexpected links, urgent warnings, or OTP/payment mentions should always be confirmed via a trusted number."
-              }
+              { name: "Independent Check Recommended", explanation: "Short or partial messages can hide context. Never click unexpected links or share codes without verifying." }
             ],
             whyFake: [
-              "If you did not request this message, do not click links or share OTPs/PINs.",
-              "Call the person or organization using a known official number—not the number inside the message.",
-              "For deeper context-aware analysis, you can paste a free Gemini API key in the top bar."
+              "Paste the full message or what the caller threatened (e.g., arrest, KYC block, OTP, money transfer) for a sharper check.",
+              "Call the person or organization using a known official number—never the number inside an SMS."
             ],
-            safeExitScript: "Thank you. I never act on links or urgent requests over messages—I will check directly on the official app or helpline.",
-            whatsappAlertText: "Hi, I received an unexpected message with a link or urgent request. Can you help me double-check if it is genuine?"
+            safeExitScript: "Thank you. I never act on unexpected requests over messages or calls—I will check directly on the official app or helpline.",
+            whatsappAlertText: "Hi, I received an unexpected message/call and want to double-check before acting. Can you call me when free?"
           };
         }
 
-        // 6. Benign / Safe Message
+        // 7. Benign / Normal Message
         return {
           threatLevel: "LOW",
+          riskScore: 8,
+          signals: ["No Threat Signals", "No Money / OTP Request", "No Suspicious Links"],
           scamType: "No Scam Indicators Detected",
-          verdict: "This message looks safe—no Digital Arrest threats, fake Police/CBI/TRAI claims, urgency traps, or OTP/money requests were found.",
+          verdict: "This message looks normal and safe—no Digital Arrest threats, fake Police/CBI/TRAI claims, urgency traps, or OTP/money requests were found.",
           tactics: [
-            {
-              name: "No Fake Authority Found",
-              explanation: "No Police, CBI, ED, Customs, or TRAI impersonation or arrest threats detected."
-            },
-            {
-              name: "No Urgency or Isolation Pressure",
-              explanation: "No countdown freeze threats, secrecy demands, OTP requests, or suspicious links detected."
-            }
+            { name: "No Fake Authority Found", explanation: "No Police, CBI, ED, Customs, or TRAI impersonation or arrest threats detected." },
+            { name: "No Urgency or Financial Trap", explanation: "No countdown freeze threats, secrecy orders, OTP requests, or suspicious links detected." }
           ],
           whyFake: [
-            "Nothing in this text matches common Indian call/SMS scam patterns.",
-            "As a general habit, still never share OTPs, UPI PINs, or screen-sharing access if someone asks unexpectedly.",
-            "If you feel unsure about the tone or context, add a free Gemini API key above for full AI analysis."
+            "Nothing in this text matches common Indian call or SMS scam patterns.",
+            "As a safe habit, still never share OTPs, UPI PINs, or screen-sharing access if someone asks unexpectedly.",
+            "Want full AI contextual analysis for tricky messages or screenshots? Add a free Gemini API key in Settings."
           ],
           safeExitScript: "Thank you for the update. I will call you directly if I need to confirm anything.",
-          whatsappAlertText: "Just checking in — I verified a message on Kavach and it looks normal, no scam signs found."
+          whatsappAlertText: "Just checking in — I checked a message on Kavach and it looks normal, no scam signs found."
         };
       }
 
@@ -1098,12 +1319,14 @@
       async function callGeminiApi(apiKey, text, imageObj) {
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-        const systemInstruction = `You are Kavach, a calm, protective Indian anti-scam advisor helping terrified or elderly citizens detect "Digital Arrest", fake CBI/Police/ED/TRAI calls, fake FIR/warrant screenshots, and Bank KYC scams.
+        const systemInstruction = `You are Kavach, a calm, protective Indian anti-scam advisor helping terrified or elderly citizens detect "Digital Arrest", fake CBI/Police/ED/TRAI calls, fake electricity disconnection SMS, fake FIR/warrant screenshots, and Bank KYC scams.
 Analyze the provided text and/or uploaded screenshot image accurately and objectively.
-If the message or image is normal, benign, or harmless (with no threats, urgency, impersonation, phishing links, or requests for money/OTPs), set "threatLevel" to "LOW", "scamType" to "No Scam Indicators Detected", and reassure the user calmly instead of falsely flagging it as a scam.
+If the message or image is normal, benign, or harmless (with no threats, urgency, impersonation, phishing links, or requests for money/OTPs), set "threatLevel" to "LOW", "riskScore" to a low number (5-15), "scamType" to "No Scam Indicators Detected", and reassure the user calmly instead of falsely flagging it as a scam.
 Respond ONLY with valid JSON matching this exact schema:
 {
   "threatLevel": "CRITICAL" | "HIGH" | "MEDIUM" | "LOW",
+  "riskScore": 0-100,
+  "signals": ["Short chip 1", "Short chip 2", "Short chip 3"],
   "scamType": "Short clear title of the scam or assessment",
   "verdict": "1-2 calming, simple-English sentences telling the user what this is and what to do immediately.",
   "tactics": [
@@ -1150,9 +1373,7 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
 
         const data = await response.json();
         const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) {
-          throw new Error("Gemini returned an empty response.");
-        }
+        if (!rawText) throw new Error("Gemini returned an empty response.");
 
         const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
         return JSON.parse(cleaned);
@@ -1168,22 +1389,34 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
           CRITICAL: {
             banner: "p-5 sm:p-6 bg-red-50 border-b border-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
             badge: "inline-flex items-center px-3.5 py-1 rounded-full text-sm font-extrabold bg-red-600 text-white",
-            label: "CRITICAL SCAM ALERT"
+            label: "CRITICAL SCAM ALERT",
+            bar: "h-full rounded-full bg-red-600 transition-all duration-500",
+            chip: "px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-200",
+            defaultScore: 95
           },
           HIGH: {
             banner: "p-5 sm:p-6 bg-amber-50 border-b border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
             badge: "inline-flex items-center px-3.5 py-1 rounded-full text-sm font-extrabold bg-amber-600 text-white",
-            label: "HIGH RISK WARNING"
+            label: "HIGH RISK WARNING",
+            bar: "h-full rounded-full bg-amber-600 transition-all duration-500",
+            chip: "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200",
+            defaultScore: 84
           },
           MEDIUM: {
             banner: "p-5 sm:p-6 bg-amber-50 border-b border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
             badge: "inline-flex items-center px-3.5 py-1 rounded-full text-sm font-extrabold bg-amber-500 text-white",
-            label: "SUSPICIOUS — VERIFY FIRST"
+            label: "NEEDS VERIFICATION",
+            bar: "h-full rounded-full bg-amber-500 transition-all duration-500",
+            chip: "px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200",
+            defaultScore: 52
           },
           LOW: {
             banner: "p-5 sm:p-6 bg-emerald-50 border-b border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4",
             badge: "inline-flex items-center px-3.5 py-1 rounded-full text-sm font-extrabold bg-emerald-600 text-white",
-            label: "LIKELY SAFE • NO SCAM SIGNS"
+            label: "LIKELY SAFE • NO SCAM SIGNS",
+            bar: "h-full rounded-full bg-emerald-600 transition-all duration-500",
+            chip: "px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-200",
+            defaultScore: 8
           }
         };
 
@@ -1199,6 +1432,21 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
           ? "Suggested Calm Reply (If Needed)"
           : "1-Tap Safe Exit Script (Read This & Hang Up)";
 
+        const score = typeof analysis.riskScore === "number"
+          ? Math.max(0, Math.min(100, Math.round(analysis.riskScore)))
+          : theme.defaultScore;
+        riskScoreLabel.textContent = isLowRisk ? `${score}% Risk (Safe)` : `${score}% Scam Risk`;
+        riskScoreBar.className = theme.bar;
+        riskScoreBar.style.width = `${score}%`;
+
+        evidenceChips.innerHTML = "";
+        (analysis.signals || []).forEach((sig) => {
+          const chip = document.createElement("span");
+          chip.className = theme.chip;
+          chip.textContent = sig;
+          evidenceChips.appendChild(chip);
+        });
+
         analysisSourceBadge.textContent = sourceLabel;
         scamTypeHeading.textContent = analysis.scamType || "Scam Analysis";
         verdictText.textContent = analysis.verdict || "";
@@ -1211,7 +1459,6 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
           apiErrorNotice.textContent = "";
         }
 
-        // Tactics
         tacticsGrid.innerHTML = "";
         (analysis.tactics || []).forEach((t) => {
           const card = document.createElement("div");
@@ -1227,7 +1474,6 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
           tacticsGrid.appendChild(card);
         });
 
-        // Why Fake bullets
         whyFakeList.innerHTML = "";
         (analysis.whyFake || []).forEach((item) => {
           const li = document.createElement("li");
@@ -1239,10 +1485,9 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
           whyFakeList.appendChild(li);
         });
 
-        // Safe exit script & WhatsApp link
         safeExitScriptText.textContent = analysis.safeExitScript || "";
         const waText = analysis.whatsappAlertText || "Urgent: Someone tried to scam me on a call/message. Please call me right now.";
-        whatsappAlertLink.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+        whatsappAlertLink.href = buildWhatsAppUrl(waText);
 
         resultSection.classList.remove("hidden");
         resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1252,7 +1497,7 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
       async function runAnalysis({ presetKey = null } = {}) {
         const text = scamInput.value.trim();
         if (!text && !uploadedImage) {
-          showInputError("Please paste what they are saying, upload a screenshot, or tap one of the 3 sample scams above.");
+          showInputError("Please paste what they are saying, upload a screenshot, or tap one of the sample buttons above.");
           return;
         }
         hideInputError();
@@ -1272,10 +1517,9 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
             const liveResult = await callGeminiApi(apiKey, text, uploadedImage);
             renderResult(liveResult, "Live Gemini 2.5 Flash", "");
           } else {
-            // Brief natural pause for smooth UX
-            await new Promise((r) => setTimeout(r, 450));
+            await new Promise((r) => setTimeout(r, 380));
             const demoResult = runDemoAnalysis(text, Boolean(uploadedImage), presetKey);
-            renderResult(demoResult, "Demo Mode (Instant Fallback)", "");
+            renderResult(demoResult, "Demo Mode (Instant)", "");
           }
         } catch (err) {
           const fallbackResult = runDemoAnalysis(text, Boolean(uploadedImage), presetKey);
@@ -1288,7 +1532,7 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
           loadingSection.classList.add("hidden");
           analyzeBtn.disabled = false;
           analyzeBtn.classList.remove("opacity-70", "cursor-not-allowed");
-          analyzeBtnText.textContent = "Check If This Is a Scam";
+          analyzeBtnText.textContent = I18N[currentLang].analyzeBtnText;
         }
       }
 
@@ -1301,7 +1545,7 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
           return;
         }
         if (!lastResult) return;
-        const spoken = `${lastResult.scamType}. ${lastResult.verdict} Why you are safe: ${(lastResult.whyFake || []).join(" ")} What to say before hanging up: ${lastResult.safeExitScript}`;
+        const spoken = `${lastResult.scamType}. ${lastResult.verdict} ${(lastResult.whyFake || []).join(" ")} Suggested reply: ${lastResult.safeExitScript}`;
         readAloudLabel.textContent = "Stop Reading";
         speakText(spoken);
       });
@@ -1312,9 +1556,7 @@ Remember Indian legal reality: Indian Police, CBI, ED, Customs, and TRAI NEVER a
         try {
           await navigator.clipboard.writeText(script);
           copyScriptBtn.textContent = "Copied!";
-          setTimeout(() => {
-            copyScriptBtn.textContent = "Copy Script";
-          }, 1800);
+          setTimeout(() => { copyScriptBtn.textContent = "Copy Script"; }, 1800);
         } catch {
           copyScriptBtn.textContent = "Read Above";
         }

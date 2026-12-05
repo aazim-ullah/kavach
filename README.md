@@ -22,22 +22,27 @@ When a parent or senior citizen is terrified on a live call, complex cybersecuri
 1. **1-Tap Panic Mode ("I'm on a Police/CBI Video Call Right Now")**
    - Immediately opens a calm breathing & grounding banner.
    - Displays **3 unbreakable Indian legal facts** (Indian Police, CBI, ED, Customs, and TRAI never arrest or interrogate over WhatsApp/Skype video calls, never ask for money transfers to clear your name, and use isolation as a scam tactic).
-   - Includes instant **Read Reassurance Aloud**, a **Safe Exit Script**, and **WhatsApp Family Alert**.
+   - Includes instant **Read Reassurance Aloud** (`en-IN` / `hi-IN`), a **Safe Exit Script**, and **WhatsApp Family Alert**.
 
-2. **Multimodal Scam Analyzer (Text + Screenshot Upload)**
+2. **English / हिंदी (Hindi) Toggle + Voice Readout**
+   - Switch between **EN** and **हिंदी** in the header to read the interface, Panic Mode legal facts, and exit script in Hindi, with matching `hi-IN` speech synthesis.
+
+3. **Multimodal Scam Analyzer (Text + Screenshot Upload)**
    - Paste what the caller is saying, an SMS/WhatsApp message, or upload a fake CBI/FIR/warrant screenshot (`PNG`, `JPG`, `WEBP`).
-   - Uses **Gemini 2.5 Flash** (`gemini-2.5-flash`) when a Gemini API key is provided in the browser session, or runs the built-in **Demo Mode** seamlessly with zero setup.
+   - Uses **Gemini 2.5 Flash** (`gemini-2.5-flash`) when a Gemini API key is provided in the browser session, or runs the built-in calibrated **Demo Mode** covering Digital Arrest, Bank KYC/AnyDesk/APK, TRAI SIM, Electricity Disconnection, Lottery/Refund, and AI Voice-Clone Family Emergency scams while accurately passing normal everyday messages as safe (`LOW` risk).
 
-3. **3 One-Click Sample Scam Presets**
+4. **One-Click Sample Presets (3 Scams + Safe Message Test)**
    - **Sample 1:** Fake CBI Narcotics Parcel "Digital Arrest" threat.
    - **Sample 2:** Fake Bank KYC / Account Freeze threat.
    - **Sample 3:** Fake TRAI SIM Deactivation call.
+   - **Test a Safe Message:** Verifies that benign family/daily messages are not falsely flagged.
 
-4. **Elderly-Friendly Actionable Output**
-   - **Threat Level & Manipulation Tactics Detected** (e.g., *Isolation Tactic*, *Fake Authority & Uniform*, *Artificial Urgency*).
-   - **Read Aloud Button** via browser `speechSynthesis` (`en-IN`) so a panicked user does not have to read.
+5. **Elderly-Friendly Actionable Output**
+   - **Scam Risk Meter & Evidence Chips** showing the risk percentage and exact signals detected.
+   - **Manipulation Tactics Detected** (e.g., *Isolation Tactic*, *Fake Authority & Uniform*, *Artificial Urgency*).
+   - **Read Aloud Button** via browser `speechSynthesis` (`en-IN` / `hi-IN`).
    - **1-Tap Safe Exit Script** with a copy button — exact calm words to say before hanging up.
-   - **WhatsApp Family Alert Button** (`https://wa.me/?text=...`) to notify a relative immediately, plus quick access to India's National Cyber Crime Helpline (**1930** / `cybercrime.gov.in`).
+   - **Saved Family WhatsApp SOS Number & 1-Tap Dial 1930:** Save a trusted relative's mobile number locally in **Settings / Key** so WhatsApp opens their chat directly, or tap **Dial 1930** (`tel:1930`) / `cybercrime.gov.in`.
 
 ---
 
